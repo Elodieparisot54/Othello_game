@@ -18,4 +18,15 @@ public class Etats {
             }
         }
     }
+
+    public void toString(){
+        for(int ligne = 0; ligne<8; ligne++){
+            for(int colone = 0; colone<8; colone++){
+                System.out.print(this.plateau[ligne][colone]);
+                if(colone == 7){
+                    System.out.print("\n");
+                }
+            }
+        }
+    }
 }
