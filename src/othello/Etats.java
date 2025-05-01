@@ -1,4 +1,4 @@
-package othello;
+package src.othello;
 
 public class Etats {
     private char[][] plateau;
@@ -13,13 +13,13 @@ public class Etats {
                 } else if (ligne == 4 && colone == 3 || ligne == 3 && colone == 4) {
                     this.plateau[ligne][colone] = 'N';//on met N pour les pions noirs
                 }else{
-                    this.plateau[i][j] = 'O';/*les cases O représentent des cases du jeu vide*/
+                    this.plateau[ligne][colone] = 'O';/*les cases O représentent des cases du jeu vide*/
                 }
             }
         }
     }
 
-    public void toString(){
+    public String toString(){
         for(int ligne = 0; ligne<8; ligne++){
             for(int colone = 0; colone<8; colone++){
                 System.out.print(this.plateau[ligne][colone]);
@@ -28,5 +28,6 @@ public class Etats {
                 }
             }
         }
+        return null;
     }
 }
