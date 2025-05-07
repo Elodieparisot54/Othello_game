@@ -2,10 +2,12 @@ package othello;
 
 public class Etats {
     private char[][] plateau;
+    private boolean echec;
 
     //on définit l'état initial (a revoir pas sur que ce soit bien)
     public Etats(){
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
+        this.echec = false;
         for(int ligne = 0; ligne<8; ligne++){
             for(int colone = 0; colone<8; colone++){
                 if(ligne == 3 && colone == 3 || ligne == 4 && colone == 4){
@@ -29,5 +31,9 @@ public class Etats {
             }
         }
         return null;
+    }
+
+    public void setEchec(){
+        this.echec = true;
     }
 }
