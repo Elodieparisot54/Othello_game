@@ -72,9 +72,11 @@ public class Etats {
             e.setEchec();
         }else{
             if(e.getJoueurQuiJoue() == 0){
-
+                //c'est le joueur noir qui joue
+                //on vérifie la verticale en premier puis l'horizontale
             }else if(e.getJoueurQuiJoue() == 1){
-
+                //c'est le joueur blanc qui joue
+                //on vérifie la verticale en premier puis l'horizontale
             }
         }
         return null;
