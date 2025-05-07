@@ -1,6 +1,6 @@
-package src.othello;
+package othello;
 
-import src.othello.Etats;
+import othello.*;
 
 public class Tests{
     public static void main(){
@@ -9,6 +9,6 @@ public class Tests{
 
     public static void test1(){
         Etats etats = new Etats();
-        etats.toString();
+        System.out.println(etats.toString());
     }
 }
