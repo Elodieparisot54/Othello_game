@@ -6,6 +6,6 @@ public abstract class Joueur {
     }
 
     public void jouer(){
-
+        
     }
 }

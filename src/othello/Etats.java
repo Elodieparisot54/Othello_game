@@ -21,6 +21,20 @@ public class Etats {
         }
     }
 
+    public Etats(Etats e){
+        this.plateau = new char[8][8];
+        this.echec = false;
+        for(int ligne = 0; ligne<8; ligne++){
+            for(int colonne = 0; colonne<8; colonne++){
+                this.plateau[ligne][colonne] = e.getCase(ligne, colonne);
+            }
+        }
+    }
+
+    public char getCase(int ligne, int colonne){
+        return this.plateau[ligne][colonne];
+    }
+
     public String toString(){
         for(int ligne = 0; ligne<8; ligne++){
             for(int colone = 0; colone<8; colone++){
