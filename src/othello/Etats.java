@@ -79,7 +79,7 @@ public class Etats {
         Etats e2 = new Etats(e);
         if(e.getCase(ligne, colonne) == 'N' || e.getCase(ligne, colonne) == 'B'){
             if(!e.getEchec()){
-                e.setEchec();
+                e2.setEchec();
             }
         }else{
             if(e.getJoueurQuiJoue() == 0){
@@ -116,10 +116,10 @@ public class Etats {
                     e2.setCase(ligne, colonne, 'B');
                     e2.setCase(ligne, colonne + 1, 'B');
                 }else{
-                    e.setEchec();
+                    e2.setEchec();
                 }
             }
         }
-        return null;
+        return e2;
     }
 }
