@@ -51,6 +51,10 @@ public class Etats {
         return this.plateau[ligne][colonne];
     }
 
+    public void setCase(int ligne, int colonne, char c){
+        this.plateau[ligne][colonne] = c;
+    }
+
     public String toString(){
         for(int ligne = 0; ligne<8; ligne++){
             for(int colonne = 0; colonne <8; colonne++){
@@ -67,16 +71,53 @@ public class Etats {
         this.echec = true;
     }
 
+    public boolean getEchec(){
+        return this.echec;
+    }
+
     public Etats successeur(Etats e, int ligne, int colonne){
+        Etats e2 = new Etats(e);
         if(e.getCase(ligne, colonne) == 'N' || e.getCase(ligne, colonne) == 'B'){
-            e.setEchec();
+            if(!e.getEchec()){
+                e.setEchec();
+            }
         }else{
             if(e.getJoueurQuiJoue() == 0){
                 //c'est le joueur noir qui joue
-                //on vérifie la verticale en premier puis l'horizontale
+                //on vérifie la verticale ensuite l'horizontale
+                if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne - 1, colonne, 'N');
+                }else if (e.getCase(ligne + 1, colonne) == 'B' && e.getCase(ligne + 2, colonne) == 'N') {
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne + 1, colonne, 'N');
+                } else if (e.getCase(ligne, colonne - 1) == 'B' && e.getCase(ligne, colonne - 2) == 'N') {
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne, colonne - 1, 'N');
+                } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne, colonne + 1, 'N');
+                }else{
+                    e.setEchec();
+                }
             }else if(e.getJoueurQuiJoue() == 1){
                 //c'est le joueur blanc qui joue
                 //on vérifie la verticale en premier puis l'horizontale
+                if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
+                    e2.setCase(ligne, colonne, 'B');
+                    e2.setCase(ligne - 1, colonne, 'B');
+                }else if (e.getCase(ligne + 1, colonne) == 'B' && e.getCase(ligne + 2, colonne) == 'N') {
+                    e2.setCase(ligne, colonne, 'B');
+                    e2.setCase(ligne + 1, colonne, 'B');
+                } else if (e.getCase(ligne, colonne - 1) == 'B' && e.getCase(ligne, colonne - 2) == 'N') {
+                    e2.setCase(ligne, colonne, 'B');
+                    e2.setCase(ligne, colonne - 1, 'B');
+                } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
+                    e2.setCase(ligne, colonne, 'B');
+                    e2.setCase(ligne, colonne + 1, 'B');
+                }else{
+                    e.setEchec();
+                }
             }
         }
         return null;
