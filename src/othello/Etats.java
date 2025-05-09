@@ -27,6 +27,7 @@ public class Etats {
                 }
             }
         }
+        this.joueur[0].jouer();
     }
 
     public Etats(Etats e){

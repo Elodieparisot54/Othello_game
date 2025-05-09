@@ -5,7 +5,5 @@ public abstract class Joueur {
 
     }
 
-    public void jouer(){
-        
-    }
+    public abstract void jouer();
 }
