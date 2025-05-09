@@ -97,8 +97,24 @@ public class Etats {
                 } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
                     e2.setCase(ligne, colonne, 'N');
                     e2.setCase(ligne, colonne + 1, 'N');
+                }else if(e.getCase(ligne - 1, colonne - 1) == 'B' && e.getCase(ligne - 2, colonne - 2) == 'N') {
+                    //vérification diagonale haut gauche
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne - 1, colonne - 1, 'N');
+                }else if (e.getCase(ligne + 1, colonne + 1) == 'B' && e.getCase(ligne + 2, colonne + 2) == 'N') {
+                    //vérification diagonale bas droite
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne + 1, colonne + 1, 'N');
+                }else if(e.getCase(ligne - 1, colonne + 1) == 'B' && e.getCase(ligne - 2, colonne + 2) == 'N'){
+                    //vérification diagonale haut droite
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne - 1, colonne + 1, 'N');
+                }else if(e.getCase(ligne + 1, colonne - 1) == 'B' && e.getCase(ligne + 2, colonne - 2) == 'N') {
+                    //vérification diagonale bas gauche
+                    e2.setCase(ligne, colonne, 'N');
+                    e2.setCase(ligne + 1, colonne - 1, 'N');
                 }else{
-                    e.setEchec();
+                    e2.setEchec();
                 }
             }else if(e.getJoueurQuiJoue() == 1){
                 //c'est le joueur blanc qui joue
@@ -122,4 +138,5 @@ public class Etats {
         }
         return e2;
     }
+
 }
