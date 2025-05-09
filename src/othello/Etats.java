@@ -1,5 +1,7 @@
 package othello;
 
+import java.util.ArrayList;
+
 public class Etats {
     private char[][] plateau;
     private boolean echec;
@@ -45,6 +47,10 @@ public class Etats {
 
     public int getJoueurQuiJoue(){
         return this.joueurQuiJoue;
+    }
+
+    public void setJoueurQuiJoue(int joueurQuiJoue){
+        this.joueurQuiJoue = joueurQuiJoue;
     }
 
     public char getCase(int ligne, int colonne){
@@ -137,6 +143,23 @@ public class Etats {
             }
         }
         return e2;
+    }
+
+    public ArrayList<Etats> ListeEtatsSuccesseurs(Etats e, int joueurQuiJoue){
+        ArrayList<Etats> liste = new ArrayList<>(65);
+        if(e.getJoueurQuiJoue() != joueurQuiJoue){
+            e.setJoueurQuiJoue(joueurQuiJoue);
+        }
+        Etats e2;
+        for(int ligne = 0; ligne < 8; ligne++){
+            for(int colonne = 0; colonne < 8; colonne++){
+                e2 = successeur(e, ligne, colonne);
+                if(!e2.getEchec()){
+                    liste.add(e2);
+                }
+            }
+        }
+        return liste;
     }
 
 }
