@@ -81,14 +81,15 @@ public class Etats {
         return this.echec;
     }
 
-    public Etats successeur(Etats e, int ligne, int colonne){
+    public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
         Etats e2 = new Etats(e);
         if(e.getCase(ligne, colonne) == 'N' || e.getCase(ligne, colonne) == 'B'){
             if(!e.getEchec()){
                 e2.setEchec();
             }
         }else{
-            if(e.getJoueurQuiJoue() == 0){
+            e2.setJoueurQuiJoue(joueurQuiJoue);
+            if(e2.getJoueurQuiJoue() == 0){
                 //c'est le joueur noir qui joue
                 //on vérifie la verticale ensuite l'horizontale
                 if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
@@ -122,7 +123,7 @@ public class Etats {
                 }else{
                     e2.setEchec();
                 }
-            }else if(e.getJoueurQuiJoue() == 1){
+            }else if(e2.getJoueurQuiJoue() == 1){
                 //c'est le joueur blanc qui joue
                 //on vérifie la verticale en premier puis l'horizontale
                 if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
@@ -153,7 +154,7 @@ public class Etats {
         Etats e2;
         for(int ligne = 0; ligne < 8; ligne++){
             for(int colonne = 0; colonne < 8; colonne++){
-                e2 = successeur(e, ligne, colonne);
+                e2 = successeur(e, ligne, colonne, e.getJoueurQuiJoue());
                 if(!e2.getEchec()){
                     liste.add(e2);
                 }
