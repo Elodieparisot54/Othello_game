@@ -6,7 +6,17 @@ public class JoueurNoir extends Joueur{
     }
 
     @Override
-    public void jouer() {
+    public void jouer(int ligne, int colonne) {
 
+    }
+
+    @Override
+    public boolean estJoueurBlanc() {
+        return false;
+    }
+
+    @Override
+    public boolean estJoueurNoir() {
+        return true;
     }
 }

@@ -7,6 +7,7 @@ public class Etats {
     private boolean echec;
     private Joueur[] joueur;
     private int joueurQuiJoue;
+    private DialogueTerminal dialogue;
 
     //on définit l'état initial (a revoir pas sur que ce soit bien)
     public Etats(){
@@ -16,6 +17,7 @@ public class Etats {
         this.joueur[0] = new JoueurNoir();
         this.joueur[1] = new JoueurBlanc();
         this.joueurQuiJoue = 0;
+        this.dialogue = new DialogueTerminal(this);
         for(int ligne = 0; ligne<8; ligne++){
             for(int colone = 0; colone<8; colone++){
                 if(ligne == 3 && colone == 3 || ligne == 4 && colone == 4){
@@ -27,7 +29,7 @@ public class Etats {
                 }
             }
         }
-        this.joueur[0].jouer();
+        this.dialogue.reagir();
     }
 
     public Etats(Etats e){
@@ -40,6 +42,14 @@ public class Etats {
                 this.plateau[ligne][colonne] = e.getCase(ligne, colonne);
             }
         }
+    }
+
+    public void jouer(int ligne, int colonne){
+        this.joueur[this.joueurQuiJoue].jouer(ligne, colonne);
+    }
+
+    public char[][] getPlateau() {
+        return this.plateau;
     }
 
     public Joueur[] getJoueur(){

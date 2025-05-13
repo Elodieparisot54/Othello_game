@@ -1,0 +1,36 @@
+package othello;
+
+import java.util.Scanner;
+
+public class DialogueTerminal {
+    private Etats etat;
+
+    public DialogueTerminal(Etats e){
+        this.etat = e;
+    }
+
+    public void reagir(){
+        char[][] plateau = this.etat.getPlateau();
+        System.out.print(" ");
+        for(int i = 0; i < 8; i++){
+            int ligne = i + 1;
+            System.out.print(ligne);
+        }
+        System.out.print("\n");
+        for(int ligne = 0; ligne < 8; ligne++){
+            int i = ligne + 1;
+            System.out.print(i);
+            for(int colonne = 0; colonne < 8; colonne++){
+                System.out.print(plateau[ligne][colonne]);
+            }
+            System.out.print("\n");
+        }
+        Scanner scan = new Scanner(System.in);
+        System.out.println("C'est au tour du joueur: Noir");
+        System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
+        int ligne = scan.nextInt();
+        System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
+        int colonne = scan.nextInt();
+        this.etat.jouer(ligne, colonne);
+    }
+}
