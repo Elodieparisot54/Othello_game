@@ -8,7 +8,7 @@ public class Tests{
     }
 
     public static void test1(){
-        Etats etats = new Etats();
+        Etats etats = new Etats(new Monde());
         System.out.println(etats.toString());
     }
 }

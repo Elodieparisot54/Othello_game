@@ -8,14 +8,16 @@ public class Etats {
     private Joueur[] joueur;
     private int joueurQuiJoue;
     private DialogueTerminal dialogue;
+    private Monde monde;
 
     //on définit l'état initial (a revoir pas sur que ce soit bien)
-    public Etats(){
+    public Etats(Monde monde){
+        this.monde = monde;
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
         this.echec = false;
         this.joueur = new Joueur[2];
-        this.joueur[0] = new JoueurNoir();
-        this.joueur[1] = new JoueurBlanc();
+        this.joueur[0] = new JoueurNoir(monde);
+        this.joueur[1] = new JoueurBlanc(monde);
         this.joueurQuiJoue = 0;
         this.dialogue = new DialogueTerminal(this);
         for(int ligne = 0; ligne<8; ligne++){
@@ -30,6 +32,7 @@ public class Etats {
             }
         }
         this.dialogue.reagir();
+        this.monde.getListeSuccesseurs().add(this);
     }
 
     public Etats(Etats e){
@@ -42,6 +45,7 @@ public class Etats {
                 this.plateau[ligne][colonne] = e.getCase(ligne, colonne);
             }
         }
+        this.monde.getListeSuccesseurs().add(this);
     }
 
     public void jouer(int ligne, int colonne){
@@ -157,6 +161,7 @@ public class Etats {
         return e2;
     }
 
+    //idk si elle sert à quelque chose ici du coup, vu que j'ai fait une autre classe
     public ArrayList<Etats> ListeEtatsSuccesseurs(Etats e, int joueurQuiJoue){
         ArrayList<Etats> liste = new ArrayList<>(65);
         if(e.getJoueurQuiJoue() != joueurQuiJoue){

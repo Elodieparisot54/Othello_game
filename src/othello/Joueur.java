@@ -1,8 +1,9 @@
 package othello;
 
 public abstract class Joueur {
-    public Joueur(){
-
+    private Monde monde;
+    public Joueur(Monde monde){
+        this.monde = monde;
     }
 
     public abstract void jouer(int ligne, int colonne);
