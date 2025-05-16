@@ -9,6 +9,8 @@ public class Monde {
     private ArrayList<Etats> ListeSuccesseurs;
 
     public Monde(){
+        this.jb = new JoueurBlanc(this);
+        this.jn = new JoueurNoir(this);
     }
 
     public JoueurNoir getJn() {
@@ -21,5 +23,9 @@ public class Monde {
 
     public ArrayList<Etats> getListeSuccesseurs() {
         return ListeSuccesseurs;
+    }
+
+    public void ajouterSuccesseur(Etats e){
+        this.getListeSuccesseurs().add(e);
     }
 }

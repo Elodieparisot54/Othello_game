@@ -5,19 +5,15 @@ import java.util.ArrayList;
 public class Etats {
     private char[][] plateau;
     private boolean echec;
-    private Joueur[] joueur;
-    private int joueurQuiJoue;
+    private int joueurQuiJoue; //le numéro 0 correspond au joueur noir et le numéro 1 correspond au joueur blanc
     private DialogueTerminal dialogue;
     private Monde monde;
 
     //on définit l'état initial (a revoir pas sur que ce soit bien)
-    public Etats(Monde monde){
-        this.monde = monde;
+    public Etats(){
+        this.monde = new Monde();
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
         this.echec = false;
-        this.joueur = new Joueur[2];
-        this.joueur[0] = new JoueurNoir(monde);
-        this.joueur[1] = new JoueurBlanc(monde);
         this.joueurQuiJoue = 0;
         this.dialogue = new DialogueTerminal(this);
         for(int ligne = 0; ligne<8; ligne++){
@@ -31,15 +27,19 @@ public class Etats {
                 }
             }
         }
-        this.dialogue.reagir();
         this.monde.getListeSuccesseurs().add(this);
+        this.dialogue.reagir();
     }
 
     public Etats(Etats e){
         this.plateau = new char[8][8];
         this.echec = false;
-        this.joueur = e.getJoueur();
         this.joueurQuiJoue = e.getJoueurQuiJoue();
+        if(this.joueurQuiJoue == 0){
+            this.joueurQuiJoue = 1;
+        } else if (this.joueurQuiJoue == 1) {
+            this.joueurQuiJoue = 0;
+        }
         for(int ligne = 0; ligne<8; ligne++){
             for(int colonne = 0; colonne<8; colonne++){
                 this.plateau[ligne][colonne] = e.getCase(ligne, colonne);
@@ -49,16 +49,13 @@ public class Etats {
     }
 
     public void jouer(int ligne, int colonne){
-        this.joueur[this.joueurQuiJoue].jouer(ligne, colonne);
+
     }
 
     public char[][] getPlateau() {
         return this.plateau;
     }
 
-    public Joueur[] getJoueur(){
-        return this.joueur;
-    }
 
     public int getJoueurQuiJoue(){
         return this.joueurQuiJoue;
