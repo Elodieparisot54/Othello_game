@@ -36,6 +36,18 @@ public class DialogueTerminal {
                 int ligne = scan.nextInt();
                 System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
                 int colonne = scan.nextInt();
+                ligne = ligne - 1;
+                colonne = colonne - 1;
+                while(ligne < 0 || ligne > 7){
+                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
+                    ligne = scan.nextInt();
+                    ligne = ligne - 1;
+                }
+                while(colonne < 0 || colonne > 7){
+                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
+                    colonne = scan.nextInt();
+                    colonne = colonne - 1;
+                }
                 this.etat.getJoueur().jouer(ligne, colonne);
             } else if (this.etat.getJoueurQuiJoue() == 1) {
                 System.out.println("C'est au tour du joueur: Blanc");
@@ -43,6 +55,18 @@ public class DialogueTerminal {
                 int ligne = scan.nextInt();
                 System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
                 int colonne = scan.nextInt();
+                ligne = ligne - 1;
+                colonne = colonne - 1;
+                while(ligne < 0 || ligne > 7){
+                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
+                    ligne = scan.nextInt();
+                    ligne = ligne - 1;
+                }
+                while(colonne < 0 || colonne > 7){
+                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
+                    colonne = scan.nextInt();
+                    colonne = colonne - 1;
+                }
                 this.etat.getJoueur().jouer(ligne, colonne);
             }
         }

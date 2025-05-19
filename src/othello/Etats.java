@@ -140,7 +140,12 @@ public class Etats {
     }
 
     public char getCase(int ligne, int colonne){
-        return this.plateau[ligne][colonne];
+        if(ligne >= 0 && ligne < 8 ){
+            if(colonne >= 0 && colonne < 8){
+                return this.plateau[ligne][colonne];
+            }
+        }
+        return ' ';
     }
 
     public void setCase(int ligne, int colonne, char c){
