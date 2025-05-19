@@ -80,8 +80,6 @@ public class Etats {
                 //vérification diagonale bas gauche
                 this.setCase(ligne, colonne, 'N');
                 this.setCase(ligne + 1, colonne - 1, 'N');
-            }else{
-                this.setEchec();
             }
         }else if(this.getJoueurQuiJoue() == 1){
             //c'est le joueur blanc qui joue
@@ -98,8 +96,22 @@ public class Etats {
             } else if (this.getCase(ligne, colonne + 1) == 'B' && this.getCase(ligne, colonne + 2) == 'N') {
                 this.setCase(ligne, colonne, 'B');
                 this.setCase(ligne, colonne + 1, 'B');
-            }else{
-                this.setEchec();
+            }else if(this.getCase(ligne - 1, colonne - 1) == 'B' && this.getCase(ligne - 2, colonne - 2) == 'N') {
+                //vérification diagonale haut gauche
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne - 1, colonne - 1, 'N');
+            }else if (this.getCase(ligne + 1, colonne + 1) == 'B' && this.getCase(ligne + 2, colonne + 2) == 'N') {
+                //vérification diagonale bas droite
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne + 1, colonne + 1, 'N');
+            }else if(this.getCase(ligne - 1, colonne + 1) == 'B' && this.getCase(ligne - 2, colonne + 2) == 'N'){
+                //vérification diagonale haut droite
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne - 1, colonne + 1, 'N');
+            }else if(this.getCase(ligne + 1, colonne - 1) == 'B' && this.getCase(ligne + 2, colonne - 2) == 'N') {
+                //vérification diagonale bas gauche
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne + 1, colonne - 1, 'N');
             }
         }
     }
