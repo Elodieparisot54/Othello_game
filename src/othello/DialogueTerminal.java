@@ -26,20 +26,24 @@ public class DialogueTerminal {
             System.out.print("\n");
         }
         Scanner scan = new Scanner(System.in);
-        if(this.etat.getJoueurQuiJoue() == 0){
-            System.out.println("C'est au tour du joueur: Noir");
-            System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
-            int ligne = scan.nextInt();
-            System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
-            int colonne = scan.nextInt();
-            this.etat.getJoueur().jouer(ligne, colonne);
-        } else if (this.etat.getJoueurQuiJoue() == 1) {
-            System.out.println("C'est au tour du joueur: Blanc");
-            System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
-            int ligne = scan.nextInt();
-            System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
-            int colonne = scan.nextInt();
-            this.etat.getJoueur().jouer(ligne, colonne);
+        if(this.etat.getEchec()){
+            System.out.print("Il n'y a plus de coup possible c'est perdu");
+        }else {
+            if(this.etat.getJoueurQuiJoue() == 0){
+                System.out.println("C'est au tour du joueur: Noir");
+                System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
+                int ligne = scan.nextInt();
+                System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
+                int colonne = scan.nextInt();
+                this.etat.getJoueur().jouer(ligne, colonne);
+            } else if (this.etat.getJoueurQuiJoue() == 1) {
+                System.out.println("C'est au tour du joueur: Blanc");
+                System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
+                int ligne = scan.nextInt();
+                System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
+                int colonne = scan.nextInt();
+                this.etat.getJoueur().jouer(ligne, colonne);
+            }
         }
     }
 }
