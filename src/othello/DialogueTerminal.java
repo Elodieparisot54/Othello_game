@@ -11,7 +11,7 @@ public class DialogueTerminal {
 
     public void reagir(){
         char[][] plateau = this.etat.getPlateau();
-        System.out.print(" ");
+        System.out.print("  ");
         for(int i = 0; i < 8; i++){
             int ligne = i + 1;
             System.out.print(ligne);
@@ -20,6 +20,7 @@ public class DialogueTerminal {
         for(int ligne = 0; ligne < 8; ligne++){
             int i = ligne + 1;
             System.out.print(i);
+            System.out.print(" ");
             for(int colonne = 0; colonne < 8; colonne++){
                 System.out.print(plateau[ligne][colonne]);
             }
