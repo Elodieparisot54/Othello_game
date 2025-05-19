@@ -49,7 +49,59 @@ public class Etats {
     }
 
     public void jouer(int ligne, int colonne){
-
+        if(this.getJoueurQuiJoue() == 0){
+            //c'est le joueur noir qui joue
+            //on vérifie la verticale ensuite l'horizontale
+            if(this.getCase(ligne - 1, colonne) == 'B' && this.getCase(ligne - 2, colonne) == 'N'){
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne - 1, colonne, 'N');
+            }else if (this.getCase(ligne + 1, colonne) == 'B' && this.getCase(ligne + 2, colonne) == 'N') {
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne + 1, colonne, 'N');
+            } else if (this.getCase(ligne, colonne - 1) == 'B' && this.getCase(ligne, colonne - 2) == 'N') {
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne, colonne - 1, 'N');
+            } else if (this.getCase(ligne, colonne + 1) == 'B' && this.getCase(ligne, colonne + 2) == 'N') {
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne, colonne + 1, 'N');
+            }else if(this.getCase(ligne - 1, colonne - 1) == 'B' && this.getCase(ligne - 2, colonne - 2) == 'N') {
+                //vérification diagonale haut gauche
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne - 1, colonne - 1, 'N');
+            }else if (this.getCase(ligne + 1, colonne + 1) == 'B' && this.getCase(ligne + 2, colonne + 2) == 'N') {
+                //vérification diagonale bas droite
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne + 1, colonne + 1, 'N');
+            }else if(this.getCase(ligne - 1, colonne + 1) == 'B' && this.getCase(ligne - 2, colonne + 2) == 'N'){
+                //vérification diagonale haut droite
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne - 1, colonne + 1, 'N');
+            }else if(this.getCase(ligne + 1, colonne - 1) == 'B' && this.getCase(ligne + 2, colonne - 2) == 'N') {
+                //vérification diagonale bas gauche
+                this.setCase(ligne, colonne, 'N');
+                this.setCase(ligne + 1, colonne - 1, 'N');
+            }else{
+                this.setEchec();
+            }
+        }else if(this.getJoueurQuiJoue() == 1){
+            //c'est le joueur blanc qui joue
+            //on vérifie la verticale en premier puis l'horizontale
+            if(this.getCase(ligne - 1, colonne) == 'B' && this.getCase(ligne - 2, colonne) == 'N'){
+                this.setCase(ligne, colonne, 'B');
+                this.setCase(ligne - 1, colonne, 'B');
+            }else if (this.getCase(ligne + 1, colonne) == 'B' && this.getCase(ligne + 2, colonne) == 'N') {
+                this.setCase(ligne, colonne, 'B');
+                this.setCase(ligne + 1, colonne, 'B');
+            } else if (this.getCase(ligne, colonne - 1) == 'B' && this.getCase(ligne, colonne - 2) == 'N') {
+                this.setCase(ligne, colonne, 'B');
+                this.setCase(ligne, colonne - 1, 'B');
+            } else if (this.getCase(ligne, colonne + 1) == 'B' && this.getCase(ligne, colonne + 2) == 'N') {
+                this.setCase(ligne, colonne, 'B');
+                this.setCase(ligne, colonne + 1, 'B');
+            }else{
+                this.setEchec();
+            }
+        }
     }
 
     public char[][] getPlateau() {
@@ -89,6 +141,8 @@ public class Etats {
         this.echec = true;
     }
 
+    public void setNonEchec(){this.echec = false;}
+
     public boolean getEchec(){
         return this.echec;
     }
@@ -105,33 +159,25 @@ public class Etats {
                 //c'est le joueur noir qui joue
                 //on vérifie la verticale ensuite l'horizontale
                 if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne - 1, colonne, 'N');
+                    e2.setNonEchec();
                 }else if (e.getCase(ligne + 1, colonne) == 'B' && e.getCase(ligne + 2, colonne) == 'N') {
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne + 1, colonne, 'N');
+                    e2.setNonEchec();
                 } else if (e.getCase(ligne, colonne - 1) == 'B' && e.getCase(ligne, colonne - 2) == 'N') {
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne, colonne - 1, 'N');
+                    e2.setNonEchec();
                 } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne, colonne + 1, 'N');
+                    e2.setNonEchec();
                 }else if(e.getCase(ligne - 1, colonne - 1) == 'B' && e.getCase(ligne - 2, colonne - 2) == 'N') {
                     //vérification diagonale haut gauche
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne - 1, colonne - 1, 'N');
+                    e2.setNonEchec();
                 }else if (e.getCase(ligne + 1, colonne + 1) == 'B' && e.getCase(ligne + 2, colonne + 2) == 'N') {
                     //vérification diagonale bas droite
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne + 1, colonne + 1, 'N');
+                    e2.setNonEchec();
                 }else if(e.getCase(ligne - 1, colonne + 1) == 'B' && e.getCase(ligne - 2, colonne + 2) == 'N'){
                     //vérification diagonale haut droite
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne - 1, colonne + 1, 'N');
+                    e2.setNonEchec();
                 }else if(e.getCase(ligne + 1, colonne - 1) == 'B' && e.getCase(ligne + 2, colonne - 2) == 'N') {
                     //vérification diagonale bas gauche
-                    e2.setCase(ligne, colonne, 'N');
-                    e2.setCase(ligne + 1, colonne - 1, 'N');
+                    e2.setNonEchec();
                 }else{
                     e2.setEchec();
                 }
@@ -139,17 +185,25 @@ public class Etats {
                 //c'est le joueur blanc qui joue
                 //on vérifie la verticale en premier puis l'horizontale
                 if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
-                    e2.setCase(ligne, colonne, 'B');
-                    e2.setCase(ligne - 1, colonne, 'B');
+                    e2.setNonEchec();
                 }else if (e.getCase(ligne + 1, colonne) == 'B' && e.getCase(ligne + 2, colonne) == 'N') {
-                    e2.setCase(ligne, colonne, 'B');
-                    e2.setCase(ligne + 1, colonne, 'B');
+                    e2.setNonEchec();
                 } else if (e.getCase(ligne, colonne - 1) == 'B' && e.getCase(ligne, colonne - 2) == 'N') {
-                    e2.setCase(ligne, colonne, 'B');
-                    e2.setCase(ligne, colonne - 1, 'B');
+                    e2.setNonEchec();
                 } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
-                    e2.setCase(ligne, colonne, 'B');
-                    e2.setCase(ligne, colonne + 1, 'B');
+                    e2.setNonEchec();
+                }else if(e.getCase(ligne - 1, colonne - 1) == 'B' && e.getCase(ligne - 2, colonne - 2) == 'N') {
+                    //vérification diagonale haut gauche
+                    e2.setNonEchec();
+                }else if (e.getCase(ligne + 1, colonne + 1) == 'B' && e.getCase(ligne + 2, colonne + 2) == 'N') {
+                    //vérification diagonale bas droite
+                    e2.setNonEchec();
+                }else if(e.getCase(ligne - 1, colonne + 1) == 'B' && e.getCase(ligne - 2, colonne + 2) == 'N'){
+                    //vérification diagonale haut droite
+                    e2.setNonEchec();
+                }else if(e.getCase(ligne + 1, colonne - 1) == 'B' && e.getCase(ligne + 2, colonne - 2) == 'N') {
+                    //vérification diagonale bas gauche
+                    e2.setNonEchec();
                 }else{
                     e2.setEchec();
                 }
