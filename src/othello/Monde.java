@@ -11,6 +11,7 @@ public class Monde {
     public Monde(){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
+        this.ListeSuccesseurs = new ArrayList<>();
     }
 
     public JoueurNoir getJn() {
