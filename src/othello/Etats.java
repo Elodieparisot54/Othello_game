@@ -114,6 +114,7 @@ public class Etats {
                 this.setCase(ligne + 1, colonne - 1, 'N');
             }
         }
+        this.dialogue.reagir();
     }
 
     public Joueur getJoueur(){
