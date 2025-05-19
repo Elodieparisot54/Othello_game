@@ -11,18 +11,18 @@ public class DialogueTerminal {
 
     public void reagir(){
         char[][] plateau = this.etat.getPlateau();
-        System.out.print("  ");
+        System.out.print("   ");
         for(int i = 0; i < 8; i++){
             int ligne = i + 1;
-            System.out.print(ligne);
+            System.out.print(ligne + " ");
         }
         System.out.print("\n");
         for(int ligne = 0; ligne < 8; ligne++){
             int i = ligne + 1;
             System.out.print(i);
-            System.out.print(" ");
+            System.out.print("  ");
             for(int colonne = 0; colonne < 8; colonne++){
-                System.out.print(plateau[ligne][colonne]);
+                System.out.print(plateau[ligne][colonne] + " ");
             }
             System.out.print("\n");
         }
@@ -32,16 +32,16 @@ public class DialogueTerminal {
         }else {
             if(this.etat.getJoueurQuiJoue() == 0){
                 System.out.println("C'est au tour du joueur: Noir");
-                System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
+                System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
                 int ligne = scan.nextInt();
-                System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
+                System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
                 int colonne = scan.nextInt();
                 this.etat.getJoueur().jouer(ligne, colonne);
             } else if (this.etat.getJoueurQuiJoue() == 1) {
                 System.out.println("C'est au tour du joueur: Blanc");
-                System.out.println("Veuillez un numéro de 0 à 7 pour la ligne: ");
+                System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
                 int ligne = scan.nextInt();
-                System.out.println("Veuillez un numéro de 0 à 7 pour la colonne: ");
+                System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
                 int colonne = scan.nextInt();
                 this.etat.getJoueur().jouer(ligne, colonne);
             }
