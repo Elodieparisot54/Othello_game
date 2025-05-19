@@ -3,6 +3,7 @@ package othello;
 import java.util.ArrayList;
 
 public class Monde {
+    private Etats etat;
     //la classe sert à garder la liste des succ et les deux jouers
     private JoueurBlanc jb;
     private JoueurNoir jn;
@@ -12,6 +13,11 @@ public class Monde {
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
         this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, 0);
+        this.etat = etat;
+    }
+
+    public Etats getEtat() {
+        return etat;
     }
 
     public JoueurNoir getJn() {
