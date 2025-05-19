@@ -116,6 +116,16 @@ public class Etats {
         }
     }
 
+    public Joueur getJoueur(){
+        if(this.joueurQuiJoue == 0){
+            return this.monde.getJn();
+        } else if (this.joueurQuiJoue == 1) {
+            return this.monde.getJb();
+        }else{
+            return null;
+        }
+    }
+
     public char[][] getPlateau() {
         return this.plateau;
     }
