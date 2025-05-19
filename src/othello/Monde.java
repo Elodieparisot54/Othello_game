@@ -8,10 +8,10 @@ public class Monde {
     private JoueurNoir jn;
     private ArrayList<Etats> ListeSuccesseurs;
 
-    public Monde(){
+    public Monde(Etats etat){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
-        this.ListeSuccesseurs = new ArrayList<>();
+        this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, 0);
     }
 
     public JoueurNoir getJn() {

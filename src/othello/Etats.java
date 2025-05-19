@@ -11,7 +11,6 @@ public class Etats {
 
     //on définit l'état initial (a revoir pas sur que ce soit bien)
     public Etats(){
-        this.monde = new Monde();
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
         this.echec = false;
         this.joueurQuiJoue = 0;
@@ -27,7 +26,7 @@ public class Etats {
                 }
             }
         }
-        this.monde.getListeSuccesseurs().add(this);
+        this.monde = new Monde(this);
         this.dialogue.reagir();
     }
 
@@ -45,7 +44,7 @@ public class Etats {
                 this.plateau[ligne][colonne] = e.getCase(ligne, colonne);
             }
         }
-        this.monde.getListeSuccesseurs().add(this);
+        this.monde = e.getMonde();
     }
 
     public void jouer(int ligne, int colonne){
@@ -253,4 +252,7 @@ public class Etats {
         return liste;
     }
 
+    public Monde getMonde() {
+        return monde;
+    }
 }
