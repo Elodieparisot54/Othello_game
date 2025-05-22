@@ -22,7 +22,7 @@ public class Etats {
                 } else if (ligne == 4 && colone == 3 || ligne == 3 && colone == 4) {
                     this.plateau[ligne][colone] = 'N';//on met N pour les pions noirs
                 }else{
-                    this.plateau[ligne][colone] = 'O';/*les cases O représentent des cases du jeu vide*/
+                    this.plateau[ligne][colone] = '.';/*les cases O représentent des cases du jeu vide*/
                 }
             }
         }
@@ -70,6 +70,10 @@ public class Etats {
         return this.plateau;
     }
 
+    public void setPlateau(char[][] plateau){
+        this.plateau = plateau;
+    }
+
 
     public int getJoueurQuiJoue(){
         return this.joueurQuiJoue;
@@ -92,96 +96,125 @@ public class Etats {
         this.plateau[ligne][colonne] = c;
     }
 
-    public String toString(){
-        for(int ligne = 0; ligne<8; ligne++){
-            for(int colonne = 0; colonne <8; colonne++){
-                System.out.print(this.plateau[ligne][colonne]);
-                if(colonne == 7){
-                    System.out.print("\n");
-                }
-            }
-        }
-        return null;
-    }
-
     public void setEchec(){
         this.echec = true;
     }
-
-    public void setNonEchec(){this.echec = false;}
 
     public boolean getEchec(){
         return this.echec;
     }
 
-    public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
-        Etats e2 = new Etats(e);
-        if(e.getCase(ligne, colonne) == 'N' || e.getCase(ligne, colonne) == 'B'){
-            if(!e.getEchec()){
-                e2.setEchec();
+    public boolean checkAdversaire(char c, int joueurQuiJoue){
+        boolean res = false;
+        if(joueurQuiJoue == 0){
+            if(c == 'B'){
+                res = true;
+            }else {
+                res = false;
             }
-        }else{
-            e2.setJoueurQuiJoue(joueurQuiJoue);
-            if(e2.getJoueurQuiJoue() == 0){
-                //c'est le joueur noir qui joue
-                //on vérifie la verticale ensuite l'horizontale
-                if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
-                    e2.setNonEchec();
-                }else if (e.getCase(ligne + 1, colonne) == 'B' && e.getCase(ligne + 2, colonne) == 'N') {
-                    e2.setNonEchec();
-                } else if (e.getCase(ligne, colonne - 1) == 'B' && e.getCase(ligne, colonne - 2) == 'N') {
-                    e2.setNonEchec();
-                } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
-                    e2.setNonEchec();
-                }else if(e.getCase(ligne - 1, colonne - 1) == 'B' && e.getCase(ligne - 2, colonne - 2) == 'N') {
-                    //vérification diagonale haut gauche
-                    e2.setNonEchec();
-                }else if (e.getCase(ligne + 1, colonne + 1) == 'B' && e.getCase(ligne + 2, colonne + 2) == 'N') {
-                    //vérification diagonale bas droite
-                    e2.setNonEchec();
-                }else if(e.getCase(ligne - 1, colonne + 1) == 'B' && e.getCase(ligne - 2, colonne + 2) == 'N'){
-                    //vérification diagonale haut droite
-                    e2.setNonEchec();
-                }else if(e.getCase(ligne + 1, colonne - 1) == 'B' && e.getCase(ligne + 2, colonne - 2) == 'N') {
-                    //vérification diagonale bas gauche
-                    e2.setNonEchec();
-                }else{
-                    e2.setEchec();
-                }
-            }else if(e2.getJoueurQuiJoue() == 1){
-                //c'est le joueur blanc qui joue
-                //on vérifie la verticale en premier puis l'horizontale
-                if(e.getCase(ligne - 1, colonne) == 'B' && e.getCase(ligne - 2, colonne) == 'N'){
-                    e2.setNonEchec();
-                }else if (e.getCase(ligne + 1, colonne) == 'B' && e.getCase(ligne + 2, colonne) == 'N') {
-                    e2.setNonEchec();
-                } else if (e.getCase(ligne, colonne - 1) == 'B' && e.getCase(ligne, colonne - 2) == 'N') {
-                    e2.setNonEchec();
-                } else if (e.getCase(ligne, colonne + 1) == 'B' && e.getCase(ligne, colonne + 2) == 'N') {
-                    e2.setNonEchec();
-                }else if(e.getCase(ligne - 1, colonne - 1) == 'B' && e.getCase(ligne - 2, colonne - 2) == 'N') {
-                    //vérification diagonale haut gauche
-                    e2.setNonEchec();
-                }else if (e.getCase(ligne + 1, colonne + 1) == 'B' && e.getCase(ligne + 2, colonne + 2) == 'N') {
-                    //vérification diagonale bas droite
-                    e2.setNonEchec();
-                }else if(e.getCase(ligne - 1, colonne + 1) == 'B' && e.getCase(ligne - 2, colonne + 2) == 'N'){
-                    //vérification diagonale haut droite
-                    e2.setNonEchec();
-                }else if(e.getCase(ligne + 1, colonne - 1) == 'B' && e.getCase(ligne + 2, colonne - 2) == 'N') {
-                    //vérification diagonale bas gauche
-                    e2.setNonEchec();
-                }else{
-                    e2.setEchec();
-                }
+        } else if (joueurQuiJoue == 1) {
+            if(c == 'N'){
+                res = true;
+            }else{
+                res = false;
             }
         }
-        return e2;
+        return res;
+    }
+
+    public boolean checkJoueur(char c, int joueurQuiJoue){
+        boolean res = false;
+        if(joueurQuiJoue == 0){
+            if(c == 'N'){
+                res = true;
+            }else{
+                res = false;
+            }
+        } else if (joueurQuiJoue == 1) {
+            if(c == 'B'){
+                res = true;
+            }else{
+                res = false;
+            }
+        }
+        return res;
+    }
+
+    public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
+        //on créer une copie de l'état initial pour créer le future état successeur
+        Etats etatSuccesseur = new Etats(e);
+        //on vérifie si la case est occupé si oui on déclare l'echec
+        if(e.getCase(ligne, colonne) == 'N' || e.getCase(ligne, colonne) == 'B'){
+            etatSuccesseur.setEchec();
+        }else{
+            etatSuccesseur.setJoueurQuiJoue(joueurQuiJoue);
+
+            boolean coupValide = false;
+
+            char plateauTemp[][] = etatSuccesseur.getPlateau();
+
+            // on crée 2 tableau qui contienne les 8 direction possible autour de la case choisie
+            int[] directionx = {-1, -1, -1, 0, 0, 1, 1, 1};
+            int[] directiony = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+            // on vérifie chaque direction une à une
+            for (int i = 0; i < 8; i++) {
+                int x = ligne + directionx[i];
+                int y = colonne + directiony[i];
+                boolean pionCapture = false;
+
+                // on vérifie s'il y a des pions de l'adversaire
+                while (estDansLePlateau(x, y) && checkAdversaire(plateauTemp[x][y], joueurQuiJoue)) {
+                    x += directionx[i];
+                    y += directiony[i];
+                    pionCapture = true;
+                }
+
+                // dans le cas où on trouve des pions de l'adversaire et que le fini par un pion du joueur
+                if (pionCapture && estDansLePlateau(x, y) && checkJoueur(plateauTemp[x][y], joueurQuiJoue)) {
+                    // On revient en arrière pour retourner les pions
+                    int xinverse = ligne + directionx[i];
+                    int yinverse = colonne + directiony[i];
+                    while (xinverse != x || yinverse != y) {
+                        if(joueurQuiJoue == 0){
+                            plateauTemp[xinverse][yinverse] = 'N';
+                        }else{
+                            plateauTemp[xinverse][yinverse] = 'B';
+                        }
+                        xinverse += directionx[i];
+                        yinverse += directiony[i];
+                    }
+                    coupValide = true;
+                }
+            }
+
+            if (coupValide) {
+                if(joueurQuiJoue == 0){
+                    plateauTemp[ligne][colonne] = 'N';
+                }else{
+                    plateauTemp[ligne][colonne] = 'B';
+                }
+                etatSuccesseur.setPlateau(plateauTemp);
+            } else {
+                etatSuccesseur.setEchec();
+            }
+        }
+        return etatSuccesseur;
+    }
+
+    public boolean estDansLePlateau(int ligne, int colonne){
+        boolean res = false;
+        if(ligne < 8 || ligne >= 0){
+            if(colonne < 8 || colonne >= 0){
+                res = true;
+            }
+        }
+        return res;
     }
 
     //idk si elle sert à quelque chose ici du coup, vu que j'ai fait une autre classe
     public ArrayList<Etats> ListeEtatsSuccesseurs(Etats e, int joueurQuiJoue){
-        ArrayList<Etats> liste = new ArrayList<>(65);
+        ArrayList<Etats> liste = new ArrayList<>();
         if(e.getJoueurQuiJoue() != joueurQuiJoue){
             e.setJoueurQuiJoue(joueurQuiJoue);
         }

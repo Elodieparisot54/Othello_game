@@ -8,7 +8,6 @@ public class JoueurBlanc extends Joueur {
 
     @Override
     public void jouer(int ligne, int colonne) {
-        if()
         //c'est le joueur blanc qui joue
         //on vérifie la verticale en premier puis l'horizontale
         if(this.monde.getEtat().getCase(ligne - 1, colonne) == 'B' && this.monde.getEtat().getCase(ligne - 2, colonne) == 'N'){
