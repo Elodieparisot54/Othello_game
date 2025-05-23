@@ -48,14 +48,19 @@ public class Etats {
     }
 
     public void reagir(){
+        if(this.joueurQuiJoue == 0){
+            this.setJoueurQuiJoue(1);
+        }else{
+            this.setJoueurQuiJoue(1);
+        }
         this.dialogue.reagir();
     }
 
     public void jouer(int ligne, int colonne){
         if(this.getJoueurQuiJoue() == 0){
-            this.monde.getJn().jouer(ligne, colonne);
+            this.monde.jouer(ligne, colonne, 0);
         }else if(this.getJoueurQuiJoue() == 1){
-            this.monde.getJb().jouer(ligne, colonne);
+            this.monde.jouer(ligne, colonne, 1);
         }
     }
 

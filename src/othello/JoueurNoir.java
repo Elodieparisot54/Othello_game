@@ -14,7 +14,7 @@ public class JoueurNoir extends Joueur{
                 this.monde.getEtat().setJoueurQuiJoue(1);
             }
         }
-        this.monde.getEtat().reagir();
+        this.monde.reagir();
     }
 
     @Override

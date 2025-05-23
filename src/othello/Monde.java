@@ -20,6 +20,18 @@ public class Monde {
         return etat;
     }
 
+    public void jouer(int ligne, int colonne, int joueurQuiJoue){
+        if(joueurQuiJoue == 0){
+            this.jn.jouer(ligne, colonne);
+        } else if (joueurQuiJoue == 1) {
+            this.jb.jouer(ligne, colonne);
+        }
+    }
+
+    public void reagir(){
+        this.etat.reagir();
+    }
+
     public JoueurNoir getJn() {
         return jn;
     }
