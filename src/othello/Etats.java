@@ -47,13 +47,16 @@ public class Etats {
         this.monde = e.getMonde();
     }
 
+    public void reagir(){
+        this.dialogue.reagir();
+    }
+
     public void jouer(int ligne, int colonne){
         if(this.getJoueurQuiJoue() == 0){
             this.monde.getJn().jouer(ligne, colonne);
         }else if(this.getJoueurQuiJoue() == 1){
             this.monde.getJb().jouer(ligne, colonne);
         }
-        this.dialogue.reagir();
     }
 
     public Joueur getJoueur(){
@@ -224,8 +227,8 @@ public class Etats {
 
     public boolean estDansLePlateau(int ligne, int colonne){
         boolean res = false;
-        if(ligne < 8 || ligne >= 0){
-            if(colonne < 8 || colonne >= 0){
+        if(ligne < 8 && ligne >= 0){
+            if(colonne < 8 && colonne >= 0){
                 res = true;
             }
         }

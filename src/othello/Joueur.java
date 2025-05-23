@@ -1,7 +1,8 @@
 package othello;
 
 public abstract class Joueur {
-    private Monde monde;
+    protected Monde monde;
+
     public Joueur(Monde monde){
         this.monde = monde;
     }

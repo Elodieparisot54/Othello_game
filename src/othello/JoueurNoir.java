@@ -1,7 +1,6 @@
 package othello;
 
 public class JoueurNoir extends Joueur{
-    private Monde monde;
     public JoueurNoir(Monde monde){
         super(monde);
     }
@@ -12,9 +11,10 @@ public class JoueurNoir extends Joueur{
         for(int i = 0; i < this.monde.getListeSuccesseurs().size(); i++){
             if(this.monde.getListeSuccesseurs().get(i).compareTableau(this.monde.getEtat().getPlateau())){
                 this.monde.getEtat().setPlateau(this.monde.getListeSuccesseurs().get(i).getPlateau());
-                this.monde.getEtat().setJoueurQuiJoue(0);
+                this.monde.getEtat().setJoueurQuiJoue(1);
             }
         }
+        this.monde.getEtat().reagir();
     }
 
     @Override

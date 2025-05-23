@@ -1,7 +1,6 @@
 package othello;
 
 public class JoueurBlanc extends Joueur {
-    private Monde monde;
     public JoueurBlanc(Monde monde){
         super(monde);
     }
@@ -15,6 +14,7 @@ public class JoueurBlanc extends Joueur {
                 this.monde.getEtat().setJoueurQuiJoue(0);
             }
         }
+        this.monde.getEtat().reagir();
     }
 
     @Override
