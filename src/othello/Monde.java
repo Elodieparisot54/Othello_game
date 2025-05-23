@@ -28,6 +28,10 @@ public class Monde {
         }
     }
 
+    public void modifPlateau(int i){
+        this.etat.setPlateau(this.getListeSuccesseurs().get(i).getPlateau());
+    }
+
     public void reagir(){
         this.etat.reagir();
     }

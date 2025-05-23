@@ -10,8 +10,7 @@ public class JoueurNoir extends Joueur{
         //c'est le joueur noir qui joue
         for(int i = 0; i < this.monde.getListeSuccesseurs().size(); i++){
             if(this.monde.getListeSuccesseurs().get(i).compareTableau(this.monde.getEtat().getPlateau())){
-                this.monde.getEtat().setPlateau(this.monde.getListeSuccesseurs().get(i).getPlateau());
-                this.monde.getEtat().setJoueurQuiJoue(1);
+                this.monde.modifPlateau(i);
             }
         }
         this.monde.reagir();
