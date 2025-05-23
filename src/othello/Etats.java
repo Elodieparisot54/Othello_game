@@ -140,6 +140,26 @@ public class Etats {
         return res;
     }
 
+    public boolean compareTableau(char[][] tableau){
+        boolean res = false;
+        int fini = 0;
+        int nbPareil = 0;
+        while(fini != 64){
+            for(int ligne = 0; ligne < 8; ligne++){
+                for(int colonne = 0; colonne < 8; colonne++){
+                    if(this.plateau[ligne][colonne] == tableau[ligne][colonne]){
+                        nbPareil++;
+                    }
+                    fini++;
+                }
+            }
+        }
+        if(nbPareil == fini){
+            res = true;
+        }
+        return res;
+    }
+
     public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
         //on créer une copie de l'état initial pour créer le future état successeur
         Etats etatSuccesseur = new Etats(e);
@@ -218,12 +238,12 @@ public class Etats {
         if(e.getJoueurQuiJoue() != joueurQuiJoue){
             e.setJoueurQuiJoue(joueurQuiJoue);
         }
-        Etats e2;
+        Etats etatSuccesseur;
         for(int ligne = 0; ligne < 8; ligne++){
             for(int colonne = 0; colonne < 8; colonne++){
-                e2 = successeur(e, ligne, colonne, e.getJoueurQuiJoue());
-                if(!e2.getEchec()){
-                    liste.add(e2);
+                etatSuccesseur = successeur(e, ligne, colonne, e.getJoueurQuiJoue());
+                if(!etatSuccesseur.getEchec()){
+                    liste.add(etatSuccesseur);
                 }
             }
         }
