@@ -32,13 +32,8 @@ public class Etats {
 
     public Etats(Etats e){
         this.plateau = new char[8][8];
-        this.echec = false;
+        this.echec = e.getEchec();
         this.joueurQuiJoue = e.getJoueurQuiJoue();
-        if(this.joueurQuiJoue == 0){
-            this.joueurQuiJoue = 1;
-        } else if (this.joueurQuiJoue == 1) {
-            this.joueurQuiJoue = 0;
-        }
         for(int ligne = 0; ligne<8; ligne++){
             for(int colonne = 0; colonne<8; colonne++){
                 this.plateau[ligne][colonne] = e.getCase(ligne, colonne);
@@ -79,7 +74,11 @@ public class Etats {
     }
 
     public void setPlateau(char[][] plateau){
-        this.plateau = plateau;
+        for(int ligne = 0; ligne < 8; ligne++){
+            for(int colonne = 0; colonne < 8; colonne++){
+                this.plateau[ligne][colonne] = plateau[ligne][colonne];
+            }
+        }
     }
 
 
@@ -168,6 +167,74 @@ public class Etats {
         return res;
     }
 
+    public void afficherPlateau(char[][] plateau){
+        System.out.print("   ");
+        for(int i = 0; i < 8; i++){
+            int ligne = i + 1;
+            System.out.print(ligne + " ");
+        }
+        System.out.print("\n");
+        for(int ligne = 0; ligne < 8; ligne++){
+            int i = ligne + 1;
+            System.out.print(i);
+            System.out.print("  ");
+            for(int colonne = 0; colonne < 8; colonne++){
+                System.out.print(plateau[ligne][colonne] + " ");
+            }
+            System.out.print("\n");
+        }
+    }
+
+    public boolean estCoupValide(int ligne, int colonne, int joueurQuiJoue) {
+        // La case doit être vide
+        if (this.getCase(ligne, colonne) == 'N' || this.getCase(ligne, colonne) == 'B') {
+            return false;
+        }
+
+        int[] directionx = {-1, -1, -1, 0, 0, 1, 1, 1};
+        int[] directiony = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+        for (int i = 0; i < 8; i++) {
+            int x = ligne + directionx[i];
+            int y = colonne + directiony[i];
+            boolean pionCapture = false;
+
+            if (estDansLePlateau(x, y) && checkAdversaire(this.getCase(x, y), joueurQuiJoue)) {
+                x += directionx[i];
+                y += directiony[i];
+
+                while (estDansLePlateau(x, y)) {
+                    if (checkAdversaire(this.getCase(x, y), joueurQuiJoue)) {
+                        x += directionx[i];
+                        y += directiony[i];
+                    } else if (checkJoueur(this.getCase(x, y), joueurQuiJoue)) {
+                        return true;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // On avance dans cette direction jusqu'à tomber sur un pion du joueur
+            x += directionx[i];
+            y += directiony[i];
+            while (estDansLePlateau(x, y)) {
+                char c = this.getCase(x, y);
+                if (checkAdversaire(c, joueurQuiJoue)) {
+                    x += directionx[i];
+                    y += directiony[i];
+                } else if (checkJoueur(c, joueurQuiJoue)) {
+                    return true; // coup valide dans cette direction
+                } else {
+                    break; // case vide ou hors-jeu : direction invalide
+                }
+            }
+        }
+
+        return false; // aucune direction ne permet de capturer
+    }
+
+
     public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
         //on créer une copie de l'état initial pour créer le future état successeur
         Etats etatSuccesseur = new Etats(e);
@@ -179,7 +246,13 @@ public class Etats {
 
             boolean coupValide = false;
 
-            char plateauTemp[][] = etatSuccesseur.getPlateau();
+            char plateauTemp[][] = new char[8][8];
+
+            for(int ligneTemp = 0; ligneTemp < 8; ligneTemp++){
+                for(int colonneTemp = 0; colonneTemp < 8; colonneTemp++){
+                    plateauTemp[ligneTemp][colonneTemp] = e.getPlateau()[ligneTemp][colonneTemp];
+                }
+            }
 
             // on crée 2 tableau qui contienne les 8 direction possible autour de la case choisie
             int[] directionx = {-1, -1, -1, 0, 0, 1, 1, 1};
@@ -227,6 +300,8 @@ public class Etats {
                 etatSuccesseur.setEchec();
             }
         }
+        /*System.out.println("Plateau dans successeur :");
+        afficherPlateau(etatSuccesseur.getPlateau());*/
         return etatSuccesseur;
     }
 
@@ -242,20 +317,18 @@ public class Etats {
 
     //idk si elle sert à quelque chose ici du coup, vu que j'ai fait une autre classe
     public ArrayList<Etats> ListeEtatsSuccesseurs(Etats e, int joueurQuiJoue){
-        ArrayList<Etats> liste = new ArrayList<>();
-        if(e.getJoueurQuiJoue() != joueurQuiJoue){
-            e.setJoueurQuiJoue(joueurQuiJoue);
-        }
-        Etats etatSuccesseur;
-        for(int ligne = 0; ligne < 8; ligne++){
-            for(int colonne = 0; colonne < 8; colonne++){
-                etatSuccesseur = successeur(e, ligne, colonne, e.getJoueurQuiJoue());
-                if(!etatSuccesseur.getEchec()){
-                    liste.add(etatSuccesseur);
+        ArrayList<Etats> listeSucc = new ArrayList<>();
+
+        for (int ligne = 0; ligne < 8; ligne++) {
+            for (int colonne = 0; colonne < 8; colonne++) {
+                if (e.estCoupValide(ligne, colonne, joueurQuiJoue)) {
+                    Etats succ = e.successeur(e, ligne, colonne, joueurQuiJoue);
+                    listeSucc.add(succ);
                 }
             }
         }
-        return liste;
+
+        return listeSucc;
     }
 
     public Monde getMonde() {

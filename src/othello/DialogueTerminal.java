@@ -67,7 +67,7 @@ public class DialogueTerminal {
                     colonne = scan.nextInt();
                     colonne = colonne - 1;
                 }
-                this.etat.getJoueur().jouer(ligne, colonne);
+                this.etat.jouer(ligne, colonne);
             }
         }
     }

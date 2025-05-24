@@ -29,7 +29,13 @@ public class Monde {
     }
 
     public void modifPlateau(int i){
-        this.etat.setPlateau(this.getListeSuccesseurs().get(i).getPlateau());
+        char[][] copiePlateau = new char[8][8];
+        for(int ligne = 0; ligne < 8; ligne++){
+            for(int colonne = 0; colonne < 8; colonne++){
+                copiePlateau[ligne][colonne] = this.getListeSuccesseurs().get(i).getPlateau()[ligne][colonne];
+            }
+        }
+        this.etat.setPlateau(copiePlateau);
     }
 
     public void reagir(){
