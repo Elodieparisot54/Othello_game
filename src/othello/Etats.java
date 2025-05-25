@@ -328,4 +328,14 @@ public class Etats {
     public Monde getMonde() {
         return monde;
     }
+
+    public void reagirScore(int scoreNoir, int scoreBlanc){
+        if(scoreNoir > scoreBlanc){
+            this.dialogue.reagirFinDePartie(scoreNoir, 0);
+        } else if (scoreBlanc > scoreNoir) {
+            this.dialogue.reagirFinDePartie(scoreBlanc, 1);
+        }else{
+            this.dialogue.reagirFinDePartie(0, 2);
+        }
+    }
 }

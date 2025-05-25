@@ -13,6 +13,27 @@ public class DialogueTerminal {
         this.etat = e;
     }
 
+    public void reagirFinDePartie(int scoreGagnant, int gagnant){
+        System.out.print("La partie est finie c'est le joueur ");
+        if(gagnant == 0){
+            System.out.print("Noir qui a gagné !");
+            System.out.print("\n");
+            System.out.print("Le joueur a gagné avec un total de ");
+            System.out.print(scoreGagnant);
+            System.out.print(" points.");
+            System.out.print("\n");
+        }else if(gagnant == 1){
+            System.out.print("Blanc qui a gagné !");
+            System.out.print("\n");
+            System.out.print("Le joueur a gagné avec un total de ");
+            System.out.print(scoreGagnant);
+            System.out.print(" points.");
+            System.out.print("\n");
+        }else{
+            System.out.print("Aucun joueur n'a gagné.");
+        }
+    }
+
     public void reagir(){
         char[][] plateau = this.etat.getPlateau();
         System.out.print("   ");

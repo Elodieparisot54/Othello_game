@@ -6,6 +6,19 @@ public class JoueurNoir extends Joueur{
     }
 
     @Override
+    public int score() {
+        int res = 0;
+        for(int ligne = 0; ligne < 8; ligne++){
+            for(int colonne = 0; colonne < 8; colonne++){
+                if(this.monde.getEtat().getPlateau()[ligne][colonne] == 'N'){
+                    res++;
+                }
+            }
+        }
+        return res;
+    }
+
+    @Override
     public boolean estJoueurBlanc() {
         return false;
     }

@@ -52,6 +52,7 @@ public class Monde {
             }
         }else{
             this.etat.setEchec();
+
         }
     }
 
