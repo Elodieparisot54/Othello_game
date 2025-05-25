@@ -6,17 +6,6 @@ public class JoueurNoir extends Joueur{
     }
 
     @Override
-    public void jouer(int ligne, int colonne) {
-        //c'est le joueur noir qui joue
-        for(int i = 0; i < this.monde.getListeSuccesseurs().size(); i++){
-            if(this.monde.getListeSuccesseurs().get(i).compareTableau(this.monde.getEtat().getPlateau())){
-                this.monde.modifPlateau(i);
-            }
-        }
-        this.monde.reagir();
-    }
-
-    @Override
     public boolean estJoueurBlanc() {
         return false;
     }

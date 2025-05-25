@@ -7,8 +7,6 @@ public abstract class Joueur {
         this.monde = monde;
     }
 
-    public abstract void jouer(int ligne, int colonne);
-
     public abstract boolean estJoueurBlanc();
 
     public abstract boolean estJoueurNoir();

@@ -43,11 +43,7 @@ public class Etats {
     }
 
     public void reagir(){
-        if(this.joueurQuiJoue == 0){
-            this.setJoueurQuiJoue(1);
-        }else{
-            this.setJoueurQuiJoue(1);
-        }
+        this.dialogue.setEtat(this);
         this.dialogue.reagir();
     }
 

@@ -9,6 +9,10 @@ public class DialogueTerminal {
         this.etat = e;
     }
 
+    public void setEtat(Etats e){
+        this.etat = e;
+    }
+
     public void reagir(){
         char[][] plateau = this.etat.getPlateau();
         System.out.print("   ");
@@ -48,7 +52,7 @@ public class DialogueTerminal {
                     colonne = scan.nextInt();
                     colonne = colonne - 1;
                 }
-                this.etat.getJoueur().jouer(ligne, colonne);
+                this.etat.jouer(ligne, colonne);
             } else if (this.etat.getJoueurQuiJoue() == 1) {
                 System.out.println("C'est au tour du joueur: Blanc");
                 System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");

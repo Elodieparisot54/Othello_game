@@ -21,10 +21,30 @@ public class Monde {
     }
 
     public void jouer(int ligne, int colonne, int joueurQuiJoue){
-        if(joueurQuiJoue == 0){
-            this.jn.jouer(ligne, colonne);
-        } else if (joueurQuiJoue == 1) {
-            this.jb.jouer(ligne, colonne);
+        // On tente de jouer le coup
+        Etats etatSucc = etat.successeur(etat, ligne, colonne, joueurQuiJoue);
+
+        // On vérifie si le coupest valide
+        if (!etatSucc.getEchec()) {
+            // On change le plateau
+            etat.setPlateau(etatSucc.getPlateau());
+
+            // On change le joueur qui joue
+            int prochainJoueur = (joueurQuiJoue == 0) ? 1 : 0;
+            etat.setJoueurQuiJoue(prochainJoueur);
+
+            // Mise à jour de la liste des successeurs
+            this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, prochainJoueur);
+
+            // Affichage pour debug
+            System.out.println("Coup joué en (" + (ligne + 1) + "," + (colonne + 1) + ")");
+            etat.afficherPlateau(etat.getPlateau());
+
+            // Réaction après coup
+            etat.reagir();
+        } else {
+            System.out.println("Coup invalide en (" + (ligne + 1) + "," + (colonne + 1) + ")");
+            etat.reagir();
         }
     }
 
