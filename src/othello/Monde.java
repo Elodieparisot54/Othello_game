@@ -22,29 +22,32 @@ public class Monde {
 
     public void jouer(int ligne, int colonne, int joueurQuiJoue){
         // On tente de jouer le coup
-        Etats etatSucc = etat.successeur(etat, ligne, colonne, joueurQuiJoue);
+        Etats etatSucc = this.etat.successeur(etat, ligne, colonne, joueurQuiJoue);
 
         // On vérifie si le coupest valide
         if (!etatSucc.getEchec()) {
             // On change le plateau
-            etat.setPlateau(etatSucc.getPlateau());
+            this.etat.setPlateau(etatSucc.getPlateau());
 
             // On change le joueur qui joue
-            int prochainJoueur = (joueurQuiJoue == 0) ? 1 : 0;
-            etat.setJoueurQuiJoue(prochainJoueur);
+            if(joueurQuiJoue == 0){
+                this.etat.setJoueurQuiJoue(1);
+            }else{
+                this.etat.setJoueurQuiJoue(0);
+            }
 
             // Mise à jour de la liste des successeurs
-            this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, prochainJoueur);
+            this.ListeSuccesseurs = this.etat.ListeEtatsSuccesseurs(this.etat, this.etat.getJoueurQuiJoue());
 
             // Affichage pour debug
             System.out.println("Coup joué en (" + (ligne + 1) + "," + (colonne + 1) + ")");
-            etat.afficherPlateau(etat.getPlateau());
+            this.etat.afficherPlateau(etat.getPlateau());
 
             // Réaction après coup
-            etat.reagir();
+            this.etat.reagir();
         } else {
             System.out.println("Coup invalide en (" + (ligne + 1) + "," + (colonne + 1) + ")");
-            etat.reagir();
+            this.etat.reagir();
         }
     }
 
