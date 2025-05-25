@@ -296,8 +296,6 @@ public class Etats {
                 etatSuccesseur.setEchec();
             }
         }
-        /*System.out.println("Plateau dans successeur :");
-        afficherPlateau(etatSuccesseur.getPlateau());*/
         return etatSuccesseur;
     }
 
