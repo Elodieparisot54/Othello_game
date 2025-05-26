@@ -16,19 +16,11 @@ public class DialogueTerminal {
     public void reagirFinDePartie(int scoreGagnant, int gagnant){
         System.out.print("La partie est finie c'est le joueur ");
         if(gagnant == 0){
-            System.out.print("Noir qui a gagné !");
-            System.out.print("\n");
-            System.out.print("Le joueur a gagné avec un total de ");
-            System.out.print(scoreGagnant);
-            System.out.print(" points.");
-            System.out.print("\n");
+            System.out.print("Noir qui a gagné !\n");
+            System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + "points.\n");
         }else if(gagnant == 1){
-            System.out.print("Blanc qui a gagné !");
-            System.out.print("\n");
-            System.out.print("Le joueur a gagné avec un total de ");
-            System.out.print(scoreGagnant);
-            System.out.print(" points.");
-            System.out.print("\n");
+            System.out.print("Blanc qui a gagné !\n");
+            System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + "ponits.\n");
         }else{
             System.out.print("Aucun joueur n'a gagné.");
         }
@@ -44,8 +36,7 @@ public class DialogueTerminal {
         System.out.print("\n");
         for(int ligne = 0; ligne < 8; ligne++){
             int i = ligne + 1;
-            System.out.print(i);
-            System.out.print("  ");
+            System.out.print(i + " ");
             for(int colonne = 0; colonne < 8; colonne++){
                 System.out.print(plateau[ligne][colonne] + " ");
             }

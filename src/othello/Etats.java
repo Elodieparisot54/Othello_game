@@ -338,4 +338,12 @@ public class Etats {
             this.dialogue.reagirFinDePartie(0, 2);
         }
     }
+
+    public int getScoreNoir(){
+        return this.monde.getScoreNoir();
+    }
+
+    public int getScoreBlanc(){
+        return this.monde.getScoreBlanc();
+    }
 }

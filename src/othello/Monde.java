@@ -52,7 +52,6 @@ public class Monde {
             }
         }else{
             this.etat.setEchec();
-
         }
     }
 
@@ -84,5 +83,13 @@ public class Monde {
 
     public void ajouterSuccesseur(Etats e){
         this.getListeSuccesseurs().add(e);
+    }
+
+    public int getScoreNoir(){
+        return this.jn.score();
+    }
+
+    public int getScoreBlanc(){
+        return this.jb.score();
     }
 }
