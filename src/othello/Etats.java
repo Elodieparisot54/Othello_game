@@ -14,7 +14,7 @@ public class Etats {
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
         this.echec = false;
         this.joueurQuiJoue = 0;
-        this.dialogue = new DialogueTerminal(this);
+        //this.dialogue = new DialogueTerminal(this);
         for(int ligne = 0; ligne<8; ligne++){
             for(int colone = 0; colone<8; colone++){
                 if(ligne == 3 && colone == 3 || ligne == 4 && colone == 4){
@@ -27,7 +27,7 @@ public class Etats {
             }
         }
         this.monde = new Monde(this);
-        this.dialogue.reagir();
+        //this.dialogue.reagir();
     }
 
     public Etats(Etats e){
@@ -242,14 +242,6 @@ public class Etats {
 
             boolean coupValide = false;
 
-            char plateauTemp[][] = new char[8][8];
-
-            for(int ligneTemp = 0; ligneTemp < 8; ligneTemp++){
-                for(int colonneTemp = 0; colonneTemp < 8; colonneTemp++){
-                    plateauTemp[ligneTemp][colonneTemp] = e.getPlateau()[ligneTemp][colonneTemp];
-                }
-            }
-
             // on crée 2 tableau qui contienne les 8 direction possible autour de la case choisie
             int[] directionx = {-1, -1, -1, 0, 0, 1, 1, 1};
             int[] directiony = {-1, 0, 1, -1, 1, -1, 0, 1};
@@ -261,22 +253,22 @@ public class Etats {
                 boolean pionCapture = false;
 
                 // on vérifie s'il y a des pions de l'adversaire
-                while (estDansLePlateau(x, y) && checkAdversaire(plateauTemp[x][y], joueurQuiJoue)) {
+                while (estDansLePlateau(x, y) && checkAdversaire(etatSuccesseur.getPlateau()[x][y], joueurQuiJoue)) {
                     x += directionx[i];
                     y += directiony[i];
                     pionCapture = true;
                 }
 
                 // dans le cas où on trouve des pions de l'adversaire et que le fini par un pion du joueur
-                if (pionCapture && estDansLePlateau(x, y) && checkJoueur(plateauTemp[x][y], joueurQuiJoue)) {
+                if (pionCapture && estDansLePlateau(x, y) && checkJoueur(etatSuccesseur.getPlateau()[x][y], joueurQuiJoue)) {
                     // On revient en arrière pour retourner les pions
                     int xinverse = ligne + directionx[i];
                     int yinverse = colonne + directiony[i];
                     while (xinverse != x || yinverse != y) {
                         if(joueurQuiJoue == 0){
-                            plateauTemp[xinverse][yinverse] = 'N';
+                            etatSuccesseur.setCase(xinverse, yinverse, 'N');
                         }else{
-                            plateauTemp[xinverse][yinverse] = 'B';
+                            etatSuccesseur.setCase(xinverse, yinverse, 'B');
                         }
                         xinverse += directionx[i];
                         yinverse += directiony[i];
@@ -287,11 +279,10 @@ public class Etats {
 
             if (coupValide) {
                 if(joueurQuiJoue == 0){
-                    plateauTemp[ligne][colonne] = 'N';
+                    etatSuccesseur.setCase(ligne, colonne, 'N');
                 }else{
-                    plateauTemp[ligne][colonne] = 'B';
+                    etatSuccesseur.setCase(ligne, colonne, 'B');
                 }
-                etatSuccesseur.setPlateau(plateauTemp);
             } else {
                 etatSuccesseur.setEchec();
             }
@@ -317,7 +308,9 @@ public class Etats {
             for (int colonne = 0; colonne < 8; colonne++) {
                 if (e.estCoupValide(ligne, colonne, joueurQuiJoue)) {
                     Etats succ = e.successeur(e, ligne, colonne, joueurQuiJoue);
-                    listeSucc.add(succ);
+                    if(!succ.getEchec()){
+                        listeSucc.add(succ);
+                    }
                 }
             }
         }
@@ -345,5 +338,22 @@ public class Etats {
 
     public int getScoreBlanc(){
         return this.monde.getScoreBlanc();
+    }
+
+    public void afficherEtat(){
+        System.out.print("   ");
+        for(int i = 0; i < 8; i++){
+            int ligne = i + 1;
+            System.out.print(ligne + " ");
+        }
+        System.out.print("\n");
+        for(int ligne = 0; ligne < 8; ligne++){
+            int i = ligne + 1;
+            System.out.print(i + "  ");
+            for(int colonne = 0; colonne < 8; colonne++){
+                System.out.print(this.plateau[ligne][colonne] + " ");
+            }
+            System.out.print("\n");
+        }
     }
 }

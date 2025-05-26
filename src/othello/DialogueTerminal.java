@@ -27,21 +27,7 @@ public class DialogueTerminal {
     }
 
     public void reagir(){
-        char[][] plateau = this.etat.getPlateau();
-        System.out.print("   ");
-        for(int i = 0; i < 8; i++){
-            int ligne = i + 1;
-            System.out.print(ligne + " ");
-        }
-        System.out.print("\n");
-        for(int ligne = 0; ligne < 8; ligne++){
-            int i = ligne + 1;
-            System.out.print(i + "  ");
-            for(int colonne = 0; colonne < 8; colonne++){
-                System.out.print(plateau[ligne][colonne] + " ");
-            }
-            System.out.print("\n");
-        }
+        this.etat.afficherEtat();
         Scanner scan = new Scanner(System.in);
         if(this.etat.getEchec()){
             System.out.print("Il n'y a plus de coup possible c'est perdu");
