@@ -36,7 +36,7 @@ public class DialogueTerminal {
         System.out.print("\n");
         for(int ligne = 0; ligne < 8; ligne++){
             int i = ligne + 1;
-            System.out.print(i + " ");
+            System.out.print(i + "  ");
             for(int colonne = 0; colonne < 8; colonne++){
                 System.out.print(plateau[ligne][colonne] + " ");
             }
