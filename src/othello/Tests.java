@@ -24,6 +24,18 @@ public class Tests{
         System.out.println("Test 6: ");
         testCoupValide();
         System.out.print("\n");
+        System.out.println("Test 7: ");
+        testTempsProf1();
+        System.out.print("\n");
+        System.out.println("Test 8: ");
+        testTempsProf2();
+        System.out.print("\n");
+        System.out.println("Test 9: ");
+        testTempsProf3();
+        System.out.print("\n");
+        System.out.println("Test 10: ");
+        testTempsProf4();
+        System.out.print("\n");
     }
 
     public static void test1(){
@@ -76,5 +88,41 @@ public class Tests{
         etats.afficherEtat();
         System.out.print("Le coup est (8,8) est valide: " + etats.estCoupValide(7, 7, 0) + "\n");
         System.out.print("Le coup est (6,5) est valide: " + etats.estCoupValide(5, 4, 0) + "\n");
+    }
+
+    public static void testTempsProf1(){
+        IA ordi = new IA(0);
+        long debutCalcul = System.nanoTime();
+        ordi.minimax(new Etats(), 1);
+        long finCalcul = System.nanoTime();
+        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
+    }
+
+    public static void testTempsProf2(){
+        IA ordi = new IA(0);
+        long debutCalcul = System.nanoTime();
+        ordi.minimax(new Etats(), 2);
+        long finCalcul = System.nanoTime();
+        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
+    }
+
+    public static void testTempsProf3(){
+        IA ordi = new IA(0);
+        long debutCalcul = System.nanoTime();
+        ordi.minimax(new Etats(), 3);
+        long finCalcul = System.nanoTime();
+        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
+    }
+
+    public static void testTempsProf4(){
+        IA ordi = new IA(0);
+        long debutCalcul = System.nanoTime();
+        ordi.minimax(new Etats(), 4);
+        long finCalcul = System.nanoTime();
+        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
     }
 }
