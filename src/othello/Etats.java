@@ -14,7 +14,7 @@ public class Etats {
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
         this.echec = false;
         this.joueurQuiJoue = 0;
-        //this.dialogue = new DialogueTerminal(this);
+        this.dialogue = new DialogueTerminal(this);
         for(int ligne = 0; ligne<8; ligne++){
             for(int colone = 0; colone<8; colone++){
                 if(ligne == 3 && colone == 3 || ligne == 4 && colone == 4){
@@ -27,7 +27,7 @@ public class Etats {
             }
         }
         this.monde = new Monde(this);
-        //this.dialogue.reagir();
+        this.dialogue.reagir();
     }
 
     public Etats(Etats e){
@@ -45,6 +45,16 @@ public class Etats {
     public void reagir(){
         this.dialogue.setEtat(this);
         this.dialogue.reagir();
+    }
+
+    public void reagirFinDePartie(){
+        if(this.monde.getScoreNoir() > this.monde.getScoreBlanc()){
+            this.dialogue.reagirFinDePartie(this.monde.getScoreNoir(), 0);
+        } else if (this.monde.getScoreNoir() < this.monde.getScoreBlanc()) {
+            this.dialogue.reagirFinDePartie(this.monde.getScoreBlanc(), 1);
+        }else{
+            this.dialogue.reagirFinDePartie(0, 9);
+        }
     }
 
     public void jouer(int ligne, int colonne){
@@ -230,10 +240,25 @@ public class Etats {
         return false; // aucune direction ne permet de capturer
     }
 
+    public boolean estRempli(){
+        boolean res = true;
+        for(int ligne = 0; ligne < 8; ligne++){
+            for(int colonne = 0; colonne < 8; colonne++){
+                if(this.plateau[ligne][colonne] == '.'){
+                    res = false;
+                }
+            }
+        }
+        return res;
+    }
+
 
     public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
         //on créer une copie de l'état initial pour créer le future état successeur
         Etats etatSuccesseur = new Etats(e);
+        if(etatSuccesseur.estRempli()){
+            etatSuccesseur.setEchec();
+        }
         //on vérifie si la case est occupé si oui on déclare l'echec
         if(e.getCase(ligne, colonne) == 'N' || e.getCase(ligne, colonne) == 'B'){
             etatSuccesseur.setEchec();

@@ -17,7 +17,7 @@ public class IA {
         for(int i = 0; i < listeSucc.size(); i++){
             float score = this.evaluation(profondeur, listeSucc.get(i));
             if(score >= scoreMax){
-                etatSortie = listeSucc.get(i);
+                etatSortie = new Etats(listeSucc.get(i));
                 scoreMax = score;
             }
         }

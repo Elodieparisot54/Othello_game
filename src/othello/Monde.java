@@ -42,7 +42,6 @@ public class Monde {
 
                 // Affichage pour debug
                 System.out.println("Coup joué en (" + (ligne + 1) + "," + (colonne + 1) + ")");
-                this.etat.afficherPlateau(etat.getPlateau());
 
                 // Réaction après coup
                 this.etat.reagir();
@@ -52,6 +51,7 @@ public class Monde {
             }
         }else{
             this.etat.setEchec();
+            this.etat.reagirFinDePartie();
         }
     }
 
