@@ -14,7 +14,14 @@ public class DialogueTerminal {
     }
 
     public int reagirDebutDePartie(){
-        return 0;
+        System.out.print("Combien d'ordi il faut-il ? (0 à 2)");
+        Scanner scan = new Scanner(System.in);
+        int nbOrdi = scan.nextInt();
+        while (nbOrdi > 2 || nbOrdi < 0){
+            System.out.print("Le nombre d'ordi doit être 0, 1 ou 2, veuillez redonner un nombre.");
+            nbOrdi = scan.nextInt();
+        }
+        return nbOrdi;
     }
 
     public void reagirFinDePartie(int scoreGagnant, int gagnant){
