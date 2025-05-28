@@ -22,7 +22,7 @@ public class DialogueTerminal {
             System.out.print("Blanc qui a gagné !\n");
             System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + "ponits.\n");
         }else{
-            System.out.print("Aucun joueur n'a gagné.");
+            System.out.print("Aucun joueur n'a gagné. Match null !");
         }
     }
 
@@ -31,6 +31,13 @@ public class DialogueTerminal {
         Scanner scan = new Scanner(System.in);
         if(this.etat.getEchec()){
             System.out.print("Il n'y a plus de coup possible c'est perdu");
+            if(this.etat.getScoreNoir() > this.etat.getScoreBlanc()){
+                this.reagirFinDePartie(this.etat.getScoreNoir(), 0);
+            } else if (this.etat.getScoreNoir() < this.etat.getScoreBlanc()) {
+                this.reagirFinDePartie(this.etat.getScoreBlanc(), 1);
+            }else{
+                this.reagirFinDePartie(0, 3);
+            }
         }else {
             if(this.etat.getJoueurQuiJoue() == 0){
                 System.out.println("C'est au tour du joueur: Noir");
