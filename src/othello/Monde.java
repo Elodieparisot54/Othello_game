@@ -7,17 +7,41 @@ public class Monde {
     //la classe sert à garder la liste des succ et les deux jouers
     private JoueurBlanc jb;
     private JoueurNoir jn;
+    private IA[] tabJoueursMachine;
     private ArrayList<Etats> ListeSuccesseurs;
 
     public Monde(Etats etat){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
+        this.tabJoueursMachine = new IA[2];
         this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, 0);
         this.etat = etat;
     }
 
     public Etats getEtat() {
         return etat;
+    }
+
+    public void jouerIA(int ia, int profondeur){
+        if(this.getListeSuccesseurs().isEmpty()){
+            for(int i = 0; i < this.ListeSuccesseurs.size(); i++){
+                if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimax(this.etat, profondeur).getPlateau())){
+                    this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
+                    if(this.etat.getJoueurQuiJoue() == 0){
+                        this.etat.setJoueurQuiJoue(1);
+                    }else{
+                        this.etat.setJoueurQuiJoue(0);
+                    }
+                    this.ListeSuccesseurs = this.etat.ListeEtatsSuccesseurs(this.etat, this.etat.getJoueurQuiJoue());
+
+                    // Réaction après coup
+                    this.etat.reagir();
+                }
+            }
+        }else{
+            this.etat.setEchec();
+            this.etat.reagirFinDePartie();
+        }
     }
 
     public void jouer(int ligne, int colonne, int joueurQuiJoue){
