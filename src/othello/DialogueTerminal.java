@@ -13,6 +13,10 @@ public class DialogueTerminal {
         this.etat = e;
     }
 
+    public int reagirDebutDePartie(){
+        return 0;
+    }
+
     public void reagirFinDePartie(int scoreGagnant, int gagnant){
         System.out.print("La partie est finie c'est le joueur ");
         if(gagnant == 0){
@@ -28,55 +32,115 @@ public class DialogueTerminal {
 
     public void reagir(){
         this.etat.afficherEtat();
-        Scanner scan = new Scanner(System.in);
-        if(this.etat.getEchec()){
-            System.out.print("Il n'y a plus de coup possible c'est perdu");
-            if(this.etat.getScoreNoir() > this.etat.getScoreBlanc()){
-                this.reagirFinDePartie(this.etat.getScoreNoir(), 0);
-            } else if (this.etat.getScoreNoir() < this.etat.getScoreBlanc()) {
-                this.reagirFinDePartie(this.etat.getScoreBlanc(), 1);
-            }else{
-                this.reagirFinDePartie(0, 3);
-            }
-        }else {
+        if(this.etat.getNbOrdi() == 1){
             if(this.etat.getJoueurQuiJoue() == 0){
-                System.out.println("C'est au tour du joueur: Noir");
-                System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
-                int ligne = scan.nextInt();
-                System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
-                int colonne = scan.nextInt();
-                ligne = ligne - 1;
-                colonne = colonne - 1;
-                while(ligne < 0 || ligne > 7){
-                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
-                    ligne = scan.nextInt();
+                Scanner scan = new Scanner(System.in);
+                if(this.etat.getEchec()){
+                    System.out.print("Il n'y a plus de coup possible c'est perdu");
+                    if(this.etat.getScoreNoir() > this.etat.getScoreBlanc()){
+                        this.reagirFinDePartie(this.etat.getScoreNoir(), 0);
+                    } else if (this.etat.getScoreNoir() < this.etat.getScoreBlanc()) {
+                        this.reagirFinDePartie(this.etat.getScoreBlanc(), 1);
+                    }else{
+                        this.reagirFinDePartie(0, 3);
+                    }
+                }else {
+                    if(this.etat.getJoueurQuiJoue() == 0){
+                        System.out.println("C'est au tour du joueur: Noir");
+                        System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
+                        int ligne = scan.nextInt();
+                        System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
+                        int colonne = scan.nextInt();
+                        ligne = ligne - 1;
+                        colonne = colonne - 1;
+                        while(ligne < 0 || ligne > 7){
+                            System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
+                            ligne = scan.nextInt();
+                            ligne = ligne - 1;
+                        }
+                        while(colonne < 0 || colonne > 7){
+                            System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
+                            colonne = scan.nextInt();
+                            colonne = colonne - 1;
+                        }
+                        this.etat.jouer(ligne, colonne);
+                    } else if (this.etat.getJoueurQuiJoue() == 1) {
+                        System.out.println("C'est au tour du joueur: Blanc");
+                        System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
+                        int ligne = scan.nextInt();
+                        System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
+                        int colonne = scan.nextInt();
+                        ligne = ligne - 1;
+                        colonne = colonne - 1;
+                        while(ligne < 0 || ligne > 7){
+                            System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
+                            ligne = scan.nextInt();
+                            ligne = ligne - 1;
+                        }
+                        while(colonne < 0 || colonne > 7){
+                            System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
+                            colonne = scan.nextInt();
+                            colonne = colonne - 1;
+                        }
+                        this.etat.jouer(ligne, colonne);
+                    }
+                }
+            }else{
+                this.etat.jouerIA();
+            }
+        }else if(this.etat.getNbOrdi() == 2){
+
+        }else{
+            Scanner scan = new Scanner(System.in);
+            if(this.etat.getEchec()){
+                System.out.print("Il n'y a plus de coup possible c'est perdu");
+                if(this.etat.getScoreNoir() > this.etat.getScoreBlanc()){
+                    this.reagirFinDePartie(this.etat.getScoreNoir(), 0);
+                } else if (this.etat.getScoreNoir() < this.etat.getScoreBlanc()) {
+                    this.reagirFinDePartie(this.etat.getScoreBlanc(), 1);
+                }else{
+                    this.reagirFinDePartie(0, 3);
+                }
+            }else {
+                if(this.etat.getJoueurQuiJoue() == 0){
+                    System.out.println("C'est au tour du joueur: Noir");
+                    System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
+                    int ligne = scan.nextInt();
+                    System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
+                    int colonne = scan.nextInt();
                     ligne = ligne - 1;
-                }
-                while(colonne < 0 || colonne > 7){
-                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
-                    colonne = scan.nextInt();
                     colonne = colonne - 1;
-                }
-                this.etat.jouer(ligne, colonne);
-            } else if (this.etat.getJoueurQuiJoue() == 1) {
-                System.out.println("C'est au tour du joueur: Blanc");
-                System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
-                int ligne = scan.nextInt();
-                System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
-                int colonne = scan.nextInt();
-                ligne = ligne - 1;
-                colonne = colonne - 1;
-                while(ligne < 0 || ligne > 7){
-                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
-                    ligne = scan.nextInt();
+                    while(ligne < 0 || ligne > 7){
+                        System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
+                        ligne = scan.nextInt();
+                        ligne = ligne - 1;
+                    }
+                    while(colonne < 0 || colonne > 7){
+                        System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
+                        colonne = scan.nextInt();
+                        colonne = colonne - 1;
+                    }
+                    this.etat.jouer(ligne, colonne);
+                } else if (this.etat.getJoueurQuiJoue() == 1) {
+                    System.out.println("C'est au tour du joueur: Blanc");
+                    System.out.println("Veuillez donner un numéro de 0 à 7 pour la ligne: ");
+                    int ligne = scan.nextInt();
+                    System.out.println("Veuillez donner un numéro de 0 à 7 pour la colonne: ");
+                    int colonne = scan.nextInt();
                     ligne = ligne - 1;
-                }
-                while(colonne < 0 || colonne > 7){
-                    System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
-                    colonne = scan.nextInt();
                     colonne = colonne - 1;
+                    while(ligne < 0 || ligne > 7){
+                        System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de ligne: ");
+                        ligne = scan.nextInt();
+                        ligne = ligne - 1;
+                    }
+                    while(colonne < 0 || colonne > 7){
+                        System.out.println("Erreur la ligne est incorrecte veuillez redonner un numéro de colonne: ");
+                        colonne = scan.nextInt();
+                        colonne = colonne - 1;
+                    }
+                    this.etat.jouer(ligne, colonne);
                 }
-                this.etat.jouer(ligne, colonne);
             }
         }
     }

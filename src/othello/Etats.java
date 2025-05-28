@@ -8,6 +8,7 @@ public class Etats {
     private int joueurQuiJoue; //le numéro 0 correspond au joueur noir et le numéro 1 correspond au joueur blanc
     private DialogueTerminal dialogue;
     private Monde monde;
+    private int nbOrdi;
 
     //on définit l'état initial (a revoir pas sur que ce soit bien)
     public Etats(){
@@ -26,7 +27,8 @@ public class Etats {
                 }
             }
         }
-        this.monde = new Monde(this);
+        this.nbOrdi = this.dialogue.reagirDebutDePartie();
+        this.monde = new Monde(this, nbOrdi);
         this.dialogue.reagir();
     }
 
@@ -40,6 +42,10 @@ public class Etats {
             }
         }
         this.monde = e.getMonde();
+    }
+
+    public int getNbOrdi(){
+        return this.nbOrdi;
     }
 
     public void reagir(){
@@ -63,6 +69,10 @@ public class Etats {
         }else if(this.getJoueurQuiJoue() == 1){
             this.monde.jouer(ligne, colonne, 1);
         }
+    }
+
+    public void jouerIA(){
+        this.monde.jouerIA(0, 2);
     }
 
     public Joueur getJoueur(){

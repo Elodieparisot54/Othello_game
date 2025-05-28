@@ -10,10 +10,16 @@ public class Monde {
     private IA[] tabJoueursMachine;
     private ArrayList<Etats> ListeSuccesseurs;
 
-    public Monde(Etats etat){
+    public Monde(Etats etat, int nbIA){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
         this.tabJoueursMachine = new IA[2];
+        if(nbIA == 1){
+            this.tabJoueursMachine[0] = new IA(1);
+        }else if (nbIA == 2){
+            this.tabJoueursMachine[0] = new IA(0);
+            this.tabJoueursMachine[1] = new IA(1);
+        }
         this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, 0);
         this.etat = etat;
     }
