@@ -107,7 +107,7 @@ public class IA {
             for(int i = 0; i < successeurs.size(); i++){
                 scoreMax = Math.max(scoreMax, evaluationAlphaBeta(profondeur - 1, successeurs.get(i), alpha, beta));
                 if(scoreMax >= beta){
-                    return scoreMax
+                    return scoreMax;
                 }
                 alpha = Math.max(alpha, scoreMax);
             }
