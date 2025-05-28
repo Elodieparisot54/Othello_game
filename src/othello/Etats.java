@@ -76,7 +76,15 @@ public class Etats {
     }
 
     public void jouerIA(){
-        this.monde.jouerIA(0, 2);
+        if(this.nbOrdi == 1){
+            this.monde.jouerIA(0);
+        } else if (this.nbOrdi == 2) {
+            if(this.joueurQuiJoue == 0){
+                this.monde.jouerIA(0);
+            }else{
+                this.monde.jouerIA(1);
+            }
+        }
     }
 
     public Joueur getJoueur(){

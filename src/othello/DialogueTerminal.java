@@ -26,11 +26,11 @@ public class DialogueTerminal {
     }
 
     public int reglerProfondeur(){
-        System.out.print("Choississez la profondeur de parcour pour l'IA");
+        System.out.println("Choississez la profondeur de parcour pour l'IA");
         Scanner scan = new Scanner(System.in);
         int profondeur = scan.nextInt();
         while(profondeur <= 0){
-            System.out.print("La profondeur doit être supérieure à 0, veuillez redonner une nouvelle profondeur");
+            System.out.println("La profondeur doit être supérieure à 0, veuillez redonner une nouvelle profondeur");
             profondeur = scan.nextInt();
         }
         return profondeur;
@@ -40,10 +40,10 @@ public class DialogueTerminal {
         System.out.print("La partie est finie c'est le joueur ");
         if(gagnant == 0){
             System.out.print("Noir qui a gagné !\n");
-            System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + "points.\n");
+            System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + " points.\n");
         }else if(gagnant == 1){
             System.out.print("Blanc qui a gagné !\n");
-            System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + "ponits.\n");
+            System.out.print("Le joueur a gagné avec un total de " + scoreGagnant + " ponits.\n");
         }else{
             System.out.print("Aucun joueur n'a gagné. Match null !");
         }
@@ -108,7 +108,7 @@ public class DialogueTerminal {
                 this.etat.jouerIA();
             }
         }else if(this.etat.getNbOrdi() == 2){
-
+            this.etat.jouerIA();
         }else{
             Scanner scan = new Scanner(System.in);
             if(this.etat.getEchec()){
