@@ -25,6 +25,17 @@ public class DialogueTerminal {
         return nbOrdi;
     }
 
+    public int reglerProfondeur(){
+        System.out.print("Choississez la profondeur de parcour pour l'IA");
+        Scanner scan = new Scanner(System.in);
+        int profondeur = scan.nextInt();
+        while(profondeur <= 0){
+            System.out.print("La profondeur doit être supérieure à 0, veuillez redonner une nouvelle profondeur");
+            profondeur = scan.nextInt();
+        }
+        return profondeur;
+    }
+
     public void reagirFinDePartie(int scoreGagnant, int gagnant){
         System.out.print("La partie est finie c'est le joueur ");
         if(gagnant == 0){

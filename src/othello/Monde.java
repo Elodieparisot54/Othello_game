@@ -9,11 +9,13 @@ public class Monde {
     private JoueurNoir jn;
     private IA[] tabJoueursMachine;
     private ArrayList<Etats> ListeSuccesseurs;
+    private int profondeur;
 
-    public Monde(Etats etat, int nbIA){
+    public Monde(Etats etat, int nbIA, int profondeur){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
         this.tabJoueursMachine = new IA[2];
+        this.profondeur = profondeur;
         if(nbIA == 1){
             this.tabJoueursMachine[0] = new IA(1);
         }else if (nbIA == 2){

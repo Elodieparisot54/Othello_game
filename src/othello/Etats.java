@@ -28,7 +28,11 @@ public class Etats {
             }
         }
         this.nbOrdi = this.dialogue.reagirDebutDePartie();
-        this.monde = new Monde(this, nbOrdi);
+        int profondeur = 0;
+        if (this.nbOrdi != 0){
+            profondeur = this.dialogue.reglerProfondeur();
+        }
+        this.monde = new Monde(this, nbOrdi, profondeur);
         this.dialogue.reagir();
     }
 
