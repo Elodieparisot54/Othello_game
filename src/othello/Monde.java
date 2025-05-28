@@ -29,7 +29,7 @@ public class Monde {
     }
 
     public void jouerIA(int ia, int profondeur){
-        if(this.getListeSuccesseurs().isEmpty()){
+        if(!this.getListeSuccesseurs().isEmpty()){
             for(int i = 0; i < this.ListeSuccesseurs.size(); i++){
                 if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimax(this.etat, profondeur).getPlateau())){
                     this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
