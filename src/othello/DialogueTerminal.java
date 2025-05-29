@@ -5,14 +5,26 @@ import java.util.Scanner;
 public class DialogueTerminal {
     private Etats etat;
 
+    /**
+     * Constructeur pour tout ce qui est en rapport avec le terminal
+     * @param e L'état actuel
+     */
     public DialogueTerminal(Etats e){
         this.etat = e;
     }
 
+    /**
+     * Modifier l'état lié au terminal
+     * @param e Le nouvel état
+     */
     public void setEtat(Etats e){
         this.etat = e;
     }
 
+    /**
+     * Affichage du début de partie
+     * @return Le nombre d'ordi (0 || 1 || 2)
+     */
     public int reagirDebutDePartie(){
         System.out.println("Bienvenue sur le jeu de plateau Othello !");
         System.out.println("Combien d'ordi il faut-il ? (0 à 2) ");
@@ -25,6 +37,10 @@ public class DialogueTerminal {
         return nbOrdi;
     }
 
+    /**
+     * Affichage permettant de régler la profondeur de parcours du/des ordi
+     * @return La profondeur de parcours pour les ordis (> 0)
+     */
     public int reglerProfondeur(){
         System.out.println("Choississez la profondeur de parcour pour l'IA");
         Scanner scan = new Scanner(System.in);
@@ -36,6 +52,11 @@ public class DialogueTerminal {
         return profondeur;
     }
 
+    /**
+     * Affichage de la fin de partie
+     * @param scoreGagnant Le score du gagnant
+     * @param gagnant Le joueur gagnant
+     */
     public void reagirFinDePartie(int scoreGagnant, int gagnant){
         System.out.print("La partie est finie c'est le joueur ");
         if(gagnant == 0){
@@ -49,6 +70,9 @@ public class DialogueTerminal {
         }
     }
 
+    /**
+     * Affichage qui permet de jouer de façon générale
+     */
     public void reagir(){
         this.etat.afficherEtat();
         if(this.etat.getNbOrdi() == 1){

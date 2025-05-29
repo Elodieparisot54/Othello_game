@@ -11,6 +11,12 @@ public class Monde {
     private ArrayList<Etats> ListeSuccesseurs;
     private int profondeur;
 
+    /**
+     * Constructeur du monde
+     * @param etat L'état initial
+     * @param nbIA Le nombre d'ordi
+     * @param profondeur La profondeur de parcours
+     */
     public Monde(Etats etat, int nbIA, int profondeur){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
@@ -26,10 +32,18 @@ public class Monde {
         this.etat = etat;
     }
 
+    /**
+     * Renvoie l'état courant
+     * @return L'état courant
+     */
     public Etats getEtat() {
         return etat;
     }
 
+    /**
+     * Fait jouer l'ordi
+     * @param ia Le numéro de l'ordi
+     */
     public void jouerIA(int ia){
         if(!this.getListeSuccesseurs().isEmpty()){
             for(int i = 0; i < this.ListeSuccesseurs.size(); i++){
@@ -52,6 +66,12 @@ public class Monde {
         }
     }
 
+    /**
+     * Fait jouer le joueur
+     * @param ligne La colonne à jouer
+     * @param colonne La ligne à jouer
+     * @param joueurQuiJoue Le joueur jouant
+     */
     public void jouer(int ligne, int colonne, int joueurQuiJoue){
         if(!this.getListeSuccesseurs().isEmpty()){
             // On tente de jouer le coup
@@ -87,6 +107,10 @@ public class Monde {
         }
     }
 
+    /**
+     * Permet de modifiezr le plateau
+     * @param i L'index du successeur
+     */
     public void modifPlateau(int i){
         char[][] copiePlateau = new char[8][8];
         for(int ligne = 0; ligne < 8; ligne++){
@@ -97,30 +121,57 @@ public class Monde {
         this.etat.setPlateau(copiePlateau);
     }
 
+    /**
+     * Appelle reagir sur l'état courant
+     */
     public void reagir(){
         this.etat.reagir();
     }
 
+    /**
+     * Renvoie le joueur noir
+     * @return Le joueur noir
+     */
     public JoueurNoir getJn() {
         return jn;
     }
 
+    /**
+     * Renvoie le joueur blanc
+     * @return Le joueur blanc
+     */
     public JoueurBlanc getJb() {
         return jb;
     }
 
+    /**
+     * Renvoie la liste des successeurs
+     * @return La liste des successeurs
+     */
     public ArrayList<Etats> getListeSuccesseurs() {
         return ListeSuccesseurs;
     }
 
+    /**
+     * Ajoute un successeur à la liste des successeurs
+     * @param e L'état à ajouter à la liste
+     */
     public void ajouterSuccesseur(Etats e){
         this.getListeSuccesseurs().add(e);
     }
 
+    /**
+     * Renvoie le score des noirs
+     * @return Le score du joueur noir
+     */
     public int getScoreNoir(){
         return this.jn.score();
     }
 
+    /**
+     * Renvoie le score des blancs
+     * @return Le score du joueur blanc
+     */
     public int getScoreBlanc(){
         return this.jb.score();
     }

@@ -10,6 +10,9 @@ public class Etats {
     private Monde monde;
     private int nbOrdi;
 
+    /**
+     * Constructeur d'un état. Le constructeur vide sert uniquement pour l'état initial
+     */
     //on définit l'état initial (a revoir pas sur que ce soit bien)
     public Etats(){
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
@@ -36,6 +39,10 @@ public class Etats {
         this.dialogue.reagir();
     }
 
+    /**
+     * Constructeur de copie d'un état
+     * @param e État à copier
+     */
     public Etats(Etats e){
         this.plateau = new char[8][8];
         this.echec = e.getEchec();
@@ -48,15 +55,25 @@ public class Etats {
         this.monde = e.getMonde();
     }
 
+    /**
+     * Renvoie le nombre d'ordi
+     * @return Le nombre d'ordi (toujours 0 || 1 || 2)
+     */
     public int getNbOrdi(){
         return this.nbOrdi;
     }
 
+    /**
+     * Appelle reagir() de DialogueTerminal et mettant à jour son état courant
+     */
     public void reagir(){
         this.dialogue.setEtat(this);
         this.dialogue.reagir();
     }
 
+    /**
+     * Appelle reagirFinDePartie() de DialogueTerminal
+     */
     public void reagirFinDePartie(){
         if(this.monde.getScoreNoir() > this.monde.getScoreBlanc()){
             this.dialogue.reagirFinDePartie(this.monde.getScoreNoir(), 0);
@@ -67,6 +84,11 @@ public class Etats {
         }
     }
 
+    /**
+     * Appelle jouer() sur Monde avec le joueur courant
+     * @param ligne La ligne
+     * @param colonne La colonne
+     */
     public void jouer(int ligne, int colonne){
         if(this.getJoueurQuiJoue() == 0){
             this.monde.jouer(ligne, colonne, 0);
@@ -75,6 +97,9 @@ public class Etats {
         }
     }
 
+    /**
+     * Appelle jouerIA() dépendant du nombre d'ordi
+     */
     public void jouerIA(){
         if(this.nbOrdi == 1){
             this.monde.jouerIA(0);
@@ -87,6 +112,10 @@ public class Etats {
         }
     }
 
+    /**
+     * Renvoie le joueur courant
+     * @return Le joueur courant
+     */
     public Joueur getJoueur(){
         if(this.joueurQuiJoue == 0){
             return this.monde.getJn();
@@ -97,10 +126,18 @@ public class Etats {
         }
     }
 
+    /**
+     * Renvoie le plateau
+     * @return Le plateau
+     */
     public char[][] getPlateau() {
         return this.plateau;
     }
 
+    /**
+     * Modifie le plateau de jeu
+     * @param plateau Le nouveau plateau
+     */
     public void setPlateau(char[][] plateau){
         for(int ligne = 0; ligne < 8; ligne++){
             for(int colonne = 0; colonne < 8; colonne++){
@@ -109,15 +146,28 @@ public class Etats {
         }
     }
 
-
+    /**
+     * Renvoie le joueur jouant
+     * @return Le joueur jouant
+     */
     public int getJoueurQuiJoue(){
         return this.joueurQuiJoue;
     }
 
+    /**
+     * Modifie le joueur jouant
+     * @param joueurQuiJoue Le joueur jouant
+     */
     public void setJoueurQuiJoue(int joueurQuiJoue){
         this.joueurQuiJoue = joueurQuiJoue;
     }
 
+    /**
+     * Renvoie une case du plateau
+     * @param ligne La ligne du plateau
+     * @param colonne La colonne du plateau
+     * @return La case demandée
+     */
     public char getCase(int ligne, int colonne){
         if(ligne >= 0 && ligne < 8 ){
             if(colonne >= 0 && colonne < 8){
@@ -127,18 +177,37 @@ public class Etats {
         return ' ';
     }
 
+    /**
+     * Modifie une case du plateau
+     * @param ligne La ligne du plateau
+     * @param colonne La colonne du plateau
+     * @param c La nouvelle valeur de la case
+     */
     public void setCase(int ligne, int colonne, char c){
         this.plateau[ligne][colonne] = c;
     }
 
+    /**
+     * Modifie l'état d'echec
+     */
     public void setEchec(){
         this.echec = true;
     }
 
+    /**
+     * Renvoie l'état d'échec
+     * @return L'état d'échec
+     */
     public boolean getEchec(){
         return this.echec;
     }
 
+    /**
+     * Vérifie l'adversaire
+     * @param c La valeur
+     * @param joueurQuiJoue Le joueur jouant
+     * @return V/F
+     */
     public boolean checkAdversaire(char c, int joueurQuiJoue){
         boolean res = false;
         if(joueurQuiJoue == 0){
@@ -157,6 +226,12 @@ public class Etats {
         return res;
     }
 
+    /**
+     * Vérifie le joueur
+     * @param c La valeur
+     * @param joueurQuiJoue Le joueur jouant
+     * @return V/F
+     */
     public boolean checkJoueur(char c, int joueurQuiJoue){
         boolean res = false;
         if(joueurQuiJoue == 0){
@@ -175,6 +250,11 @@ public class Etats {
         return res;
     }
 
+    /**
+     * Compare un plateau avec un tableau
+     * @param tableau La tableau à comparer
+     * @return V/F
+     */
     public boolean compareTableau(char[][] tableau){
         boolean res = false;
         int fini = 0;
@@ -195,6 +275,10 @@ public class Etats {
         return res;
     }
 
+    /**
+     * Affiche le plateau
+     * @param plateau Le plateau
+     */
     public void afficherPlateau(char[][] plateau){
         System.out.print("   ");
         for(int i = 0; i < 8; i++){
@@ -213,6 +297,13 @@ public class Etats {
         }
     }
 
+    /**
+     * Vérifie si le coup est valide
+     * @param ligne La ligne jouée du coup
+     * @param colonne La colonne jouée du coup
+     * @param joueurQuiJoue Le joueur jouant
+     * @return V/F
+     */
     public boolean estCoupValide(int ligne, int colonne, int joueurQuiJoue) {
         // La case doit être vide
         if (this.getCase(ligne, colonne) == 'N' || this.getCase(ligne, colonne) == 'B') {
@@ -262,6 +353,10 @@ public class Etats {
         return false; // aucune direction ne permet de capturer
     }
 
+    /**
+     * Vérifie si le plateau est rempli
+     * @return V/F
+     */
     public boolean estRempli(){
         boolean res = true;
         for(int ligne = 0; ligne < 8; ligne++){
@@ -274,9 +369,16 @@ public class Etats {
         return res;
     }
 
-
+    /**
+     * Crée l'état successeur après un coup joué
+     * @param e L'état précédent
+     * @param ligne Ligne jouée
+     * @param colonne Colonne jouée
+     * @param joueurQuiJoue Joueur jouant
+     * @return L'état successeur
+     */
     public Etats successeur(Etats e, int ligne, int colonne, int joueurQuiJoue){
-        //on créer une copie de l'état initial pour créer le future état successeur
+        //on créer une copie de l'état initial pour créer le futur état successeur
         Etats etatSuccesseur = new Etats(e);
         if(etatSuccesseur.estRempli()){
             etatSuccesseur.setEchec();
@@ -337,6 +439,12 @@ public class Etats {
         return etatSuccesseur;
     }
 
+    /**
+     * Renvoie si un pion est dans le plateau
+     * @param ligne La ligne
+     * @param colonne La colonne
+     * @return V/F
+     */
     public boolean estDansLePlateau(int ligne, int colonne){
         boolean res = false;
         if(ligne < 8 && ligne >= 0){
@@ -347,7 +455,12 @@ public class Etats {
         return res;
     }
 
-    //idk si elle sert à quelque chose ici du coup, vu que j'ai fait une autre classe
+    /**
+     * Renvoie la liste des successeurs
+     * @param e L'état courant
+     * @param joueurQuiJoue Le joueur jouant
+     * @return La liste des successeurs
+     */
     public ArrayList<Etats> ListeEtatsSuccesseurs(Etats e, int joueurQuiJoue){
         ArrayList<Etats> listeSucc = new ArrayList<>();
 
@@ -365,10 +478,19 @@ public class Etats {
         return listeSucc;
     }
 
+    /**
+     * Renvoie le monde liée à l'état
+     * @return Le monde lié à l'état
+     */
     public Monde getMonde() {
         return monde;
     }
 
+    /**
+     * Permet de mettre à jour le score
+     * @param scoreNoir Le score courant du joueur noir
+     * @param scoreBlanc Le score courant du joueur blanc
+     */
     public void reagirScore(int scoreNoir, int scoreBlanc){
         if(scoreNoir > scoreBlanc){
             this.dialogue.reagirFinDePartie(scoreNoir, 0);
@@ -379,14 +501,25 @@ public class Etats {
         }
     }
 
+    /**
+     * Renvoie le score du joueur noir
+     * @return Le score du joueur noir
+     */ 
     public int getScoreNoir(){
         return this.monde.getScoreNoir();
     }
 
+    /**
+     * Renvoie le score du joueur blanc
+     * @return Le score du joueur blanc
+     */
     public int getScoreBlanc(){
         return this.monde.getScoreBlanc();
     }
 
+    /**
+     * Permet d'afficher l'état
+     */
     public void afficherEtat(){
         System.out.print("   ");
         for(int i = 0; i < 8; i++){

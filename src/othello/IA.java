@@ -5,10 +5,20 @@ import java.util.ArrayList;
 public class IA {
     int joueur;
 
+    /**
+     * Constructeur d'un ordi
+     * @param joueur Son "nombre" en tant que joueur
+     */
     public IA(int joueur){
         this.joueur = joueur;
     }
 
+    /**
+     * Permet à l'ordi de jouer en suivant l'algorithme minimax
+     * @param e L'état courant
+     * @param profondeur La profondeur de parcour
+     * @return Le nouvel état
+     */
     public Etats minimax(Etats e, int profondeur){
         Etats etatSortie = null;
         ArrayList<Etats> listeSucc = new ArrayList<>();
@@ -24,6 +34,12 @@ public class IA {
         return etatSortie;
     }
 
+    /**
+     * Permet à l'ordi de joueur en suivant l'algorithme minimax alpha béta
+     * @param e L'état courant
+     * @param profondeur La profondeur de parcour
+     * @return Le nouvel état
+     */
     public Etats minimaxAlphaBeta(Etats e, int profondeur){
         Etats etatSortie = null;
         ArrayList<Etats> listeSucc = new ArrayList<>();
@@ -39,6 +55,12 @@ public class IA {
         return etatSortie;
     }
 
+    /**
+     * Permet à l'ordi de faire l'évaluation
+     * @param profondeur La profondeur de parcours
+     * @param e L'état à évaluer
+     * @return L'évaluation
+     */
     public float evaluation(int profondeur, Etats e){
         if(e.getEchec()){
             if(this.joueur == 0){
@@ -78,6 +100,14 @@ public class IA {
         }
     }
 
+    /**
+     * Permet à l'ordi de faire l'évaluation alpha béta
+     * @param profondeur La profondeur de parcours
+     * @param e L'état à évaluer
+     * @param alpha Alpha
+     * @param beta Béta
+     * @return L'évaluation
+     */
     public float evaluationAlphaBeta(int profondeur, Etats e, float alpha, float beta){
         if(e.getEchec()){
             if(this.joueur == 0){
@@ -125,6 +155,11 @@ public class IA {
         }
     }
 
+    /**
+     * Permet à l'ordi de faire l'eval0
+     * @param e L'état à évaluer
+     * @return L'évaluation
+     */
     public float eval0(Etats e){
         float res;
         if(e.getJoueurQuiJoue() == 0){

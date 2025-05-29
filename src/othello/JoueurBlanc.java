@@ -2,6 +2,10 @@ package othello;
 
 public class JoueurBlanc extends Joueur {
 
+    /**
+     * Constructeur du joueur blanc
+     * @param monde Monde associé au joueur blanc
+     */
     public JoueurBlanc(Monde monde){
         super(monde);
     }
