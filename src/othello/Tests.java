@@ -104,7 +104,7 @@ public class Tests{
         long debutCalcul = System.nanoTime();
         ordi.minimax(new Etats(), 2);
         long finCalcul = System.nanoTime();
-        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Pour une profondeur de 2 on a: ");
         System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
     }
 
@@ -113,7 +113,7 @@ public class Tests{
         long debutCalcul = System.nanoTime();
         ordi.minimax(new Etats(), 3);
         long finCalcul = System.nanoTime();
-        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Pour une profondeur de 3 on a: ");
         System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
     }
 
@@ -122,7 +122,7 @@ public class Tests{
         long debutCalcul = System.nanoTime();
         ordi.minimax(new Etats(), 4);
         long finCalcul = System.nanoTime();
-        System.out.println("Pour une profondeur de 1 on a: ");
+        System.out.println("Pour une profondeur de 4 on a: ");
         System.out.println("Temps de calcul: " + (finCalcul - debutCalcul)/1e6 + " ms");
     }
 }

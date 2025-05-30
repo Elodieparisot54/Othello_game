@@ -33,17 +33,32 @@ public class Monde {
     public void jouerIA(int ia){
         if(!this.getListeSuccesseurs().isEmpty()){
             for(int i = 0; i < this.ListeSuccesseurs.size(); i++){
-                if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimax(this.etat, profondeur).getPlateau())){
-                    this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
-                    if(this.etat.getJoueurQuiJoue() == 0){
-                        this.etat.setJoueurQuiJoue(1);
-                    }else{
-                        this.etat.setJoueurQuiJoue(0);
-                    }
-                    this.ListeSuccesseurs = this.etat.ListeEtatsSuccesseurs(this.etat, this.etat.getJoueurQuiJoue());
+                if(ia == 1){
+                    if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimax(this.etat, profondeur).getPlateau())){
+                        this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
+                        if(this.etat.getJoueurQuiJoue() == 0){
+                            this.etat.setJoueurQuiJoue(1);
+                        }else{
+                            this.etat.setJoueurQuiJoue(0);
+                        }
+                        this.ListeSuccesseurs = this.etat.ListeEtatsSuccesseurs(this.etat, this.etat.getJoueurQuiJoue());
 
-                    // Réaction après coup
-                    this.etat.reagir();
+                        // Réaction après coup
+                        this.etat.reagir();
+                    }
+                } else if (ia == 0) {
+                    if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimaxAlphaBeta(this.etat, profondeur).getPlateau())){
+                        this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
+                        if(this.etat.getJoueurQuiJoue() == 0){
+                            this.etat.setJoueurQuiJoue(1);
+                        }else{
+                            this.etat.setJoueurQuiJoue(0);
+                        }
+                        this.ListeSuccesseurs = this.etat.ListeEtatsSuccesseurs(this.etat, this.etat.getJoueurQuiJoue());
+
+                        // Réaction après coup
+                        this.etat.reagir();
+                    }
                 }
             }
         }else{
