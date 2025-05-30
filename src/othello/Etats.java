@@ -36,25 +36,6 @@ public class Etats {
         this.dialogue.reagir();
     }
 
-    public Etats(int nbOrdi, int profondeur){
-        this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
-        this.echec = false;
-        this.joueurQuiJoue = 0;
-        this.dialogue = new DialogueTerminal(this);
-        for(int ligne = 0; ligne<8; ligne++){
-            for(int colone = 0; colone<8; colone++){
-                if(ligne == 3 && colone == 3 || ligne == 4 && colone == 4){
-                    this.plateau[ligne][colone] = 'B';//on met B pour les pions blancs
-                } else if (ligne == 4 && colone == 3 || ligne == 3 && colone == 4) {
-                    this.plateau[ligne][colone] = 'N';//on met N pour les pions noirs
-                }else{
-                    this.plateau[ligne][colone] = '.';/*les cases O représentent des cases du jeu vide*/
-                }
-            }
-        }
-        this.monde = new Monde(this, nbOrdi, profondeur);
-    }
-
     public Etats(Etats e){
         this.plateau = new char[8][8];
         this.echec = e.getEchec();
