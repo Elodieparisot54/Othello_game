@@ -106,6 +106,42 @@ public class Etats {
         }
     }
 
+    public int getBords(int joueur){
+        if(joueur == 0){
+            int nbPionsNoirsBords = 0;
+            for(int i = 0; i < 8; i++){
+                if (this.plateau[0][i] == 'N' || this.plateau[7][i] == 'N' || this.plateau[i][0] == 'N' || this.plateau[i][7] == 'N') {
+                    nbPionsNoirsBords++;
+                }
+            }
+            return nbPionsNoirsBords;
+        }else{
+            int nbPionsBlancsBords = 0;
+            for(int i = 0; i < 8; i++){
+                if (this.plateau[0][i] == 'B' || this.plateau[7][i] == 'B' || this.plateau[i][0] == 'B' || this.plateau[i][7] == 'B') {
+                    nbPionsBlancsBords++;
+                }
+            }
+            return nbPionsBlancsBords;
+        }
+    }
+
+    public int getCoins(int joueur){
+        if(joueur == 0){
+            int nbCoinsNoirsPions = 0;
+            if(this.plateau[0][0] == 'N' || this.plateau[0][8] == 'N' || this.plateau[8][0] == 'N' || this.plateau[8][8] == 'N'){
+                nbCoinsNoirsPions++;
+            }
+            return nbCoinsNoirsPions;
+        }else{
+            int nbCoinsBlancsPions = 0;
+            if(this.plateau[0][0] == 'N' || this.plateau[0][8] == 'N' || this.plateau[8][0] == 'N' || this.plateau[8][8] == 'N'){
+                nbCoinsBlancsPions++;
+            }
+            return nbCoinsBlancsPions;
+        }
+    }
+
     public Joueur getJoueur(){
         if(this.joueurQuiJoue == 0){
             return this.monde.getJn();

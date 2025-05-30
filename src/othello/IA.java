@@ -169,4 +169,9 @@ public class IA {
         }
         return res;
     }
+
+    public float evalx0(Etats e, int joueur, double[] x){
+
+        return 0;
+    }
 }
