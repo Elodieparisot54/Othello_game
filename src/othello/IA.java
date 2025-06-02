@@ -55,6 +55,21 @@ public class IA {
         return etatSortie;
     }
 
+    public Etats minimaxX0(Etats e, int profondeur, double[] option){
+        Etats etatSortie = null;
+        ArrayList<Etats> listeSucc = new ArrayList<>();
+        listeSucc = e.ListeEtatsSuccesseurs(e, e.getJoueurQuiJoue());
+        float scoreMax = -1000;
+        for(int i = 0; i < listeSucc.size(); i++){
+            float score = this.evaluationX0(profondeur, listeSucc.get(i), option);
+            if(score >= scoreMax){
+                etatSortie = new Etats(listeSucc.get(i));
+                scoreMax = score;
+            }
+        }
+        return etatSortie;
+    }
+
     /**
      * Permet à l'ordi de faire l'évaluation
      * @param profondeur La profondeur de parcours
@@ -155,6 +170,45 @@ public class IA {
         }
     }
 
+    public float evaluationX0(int profondeur, Etats e, double[] x){
+        if(e.getEchec()){
+            if(this.joueur == 0){
+                if(e.getScoreNoir() > e.getScoreBlanc()){
+                    return 1000;
+                } else if (e.getScoreNoir() < e.getScoreBlanc()) {
+                    return -1000;
+                }else{
+                    return 0;
+                }
+            }else{
+                if(e.getScoreNoir() > e.getScoreBlanc()){
+                    return -1000;
+                } else if (e.getScoreNoir() < e.getScoreBlanc()) {
+                    return 1000;
+                }else{
+                    return 0;
+                }
+            }
+        }
+        if(profondeur == 0){
+            return evalx0(e, this.joueur, x);
+        }
+        ArrayList<Etats> successeurs = e.ListeEtatsSuccesseurs(e, e.getJoueurQuiJoue());
+        if(e.getJoueurQuiJoue() == this.joueur){
+            float scoreMax = -1000;
+            for(int i = 0; i < successeurs.size(); i++){
+                scoreMax = Math.max(scoreMax, evaluation(profondeur - 1, successeurs.get(i)));
+            }
+            return scoreMax;
+        }else{
+            float scoreMin = 1000;
+            for(int i = 0; i < successeurs.size(); i++){
+                scoreMin = Math.min(scoreMin, evaluation(profondeur - 1, successeurs.get(i)));
+            }
+            return scoreMin;
+        }
+    }
+
     /**
      * Permet à l'ordi de faire l'eval0
      * @param e L'état à évaluer
@@ -171,7 +225,38 @@ public class IA {
     }
 
     public float evalx0(Etats e, int joueur, double[] x){
+        /*on calcul selon les différents critère le score possible*/
+        int nbPionsJoueur = 0;
+        int nbPionsAdverssaire = 0;
+        if(joueur == 0){
+            nbPionsJoueur = e.getScoreNoir();
+            nbPionsAdverssaire = e.getScoreBlanc();
+        }else{
+            nbPionsJoueur = e.getScoreBlanc();
+            nbPionsAdverssaire = e.getScoreNoir();
+        }
+        float diffPions = nbPionsJoueur - nbPionsAdverssaire;
 
-        return 0;
+        int nbPionsCoinsJoueur = e.getCoins(joueur);
+        int nbPionsCoinsAdverssaire = 0;
+        if(joueur == 0){
+            nbPionsCoinsAdverssaire = e.getCoins(1);
+        }else{
+            nbPionsCoinsAdverssaire = e.getCoins(0);
+        }
+        float diffCoins = nbPionsCoinsJoueur - nbPionsCoinsAdverssaire;
+
+        int nbPionsBordsJoueur = e.getBords(joueur);
+        int nbPionsBordsAdverssaire = 0;
+        if(joueur == 0){
+            nbPionsBordsAdverssaire = e.getBords(1);
+        }else{
+            nbPionsBordsAdverssaire = e.getBords(0);
+        }
+        float diffBords = nbPionsBordsJoueur - nbPionsBordsAdverssaire;
+        /*le tableau x correspond à l'importance des différents critères ( si l'on privillégie les coins, les bords ou le nombre de pions actuel au score)*/
+        float res = (float) (x[0] * diffPions + x[1] * diffCoins + x[2] * diffBords);
+
+        return res;
     }
 }

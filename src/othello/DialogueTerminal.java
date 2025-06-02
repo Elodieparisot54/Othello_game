@@ -37,6 +37,52 @@ public class DialogueTerminal {
         return nbOrdi;
     }
 
+    public double[] choixOption(){
+        System.out.println("Vous avez plusieurs choix d'option pour l'ordinateur veuillez en choisir une: ");
+        System.out.println("1: Il n'y a aucune préférences.");
+        System.out.println("2: On préfère les bords.");
+        System.out.println("3: On préfère les coins.");
+        System.out.println("4: On préfère les coins et les bords.");
+        System.out.println("5: On préfère le nombre de pions total.");
+        System.out.println("6: On préfère le nombre de pions totaux et les bords.");
+        System.out.println("7: On préfère le nombre de pions totaux et les coins.");
+        System.out.println("8: On préfère les coins plus que les bords et les bords plus que le nombre totaux de pions.");
+        Scanner scan = new Scanner(System.in);
+        int optionChoisie = scan.nextInt();
+        while(optionChoisie < 1 || optionChoisie > 8){
+            System.out.println("L'option choisie est incorrecte veuillez donner une option parmi les 8 présentes: ");
+            System.out.println("1: Il n'y a aucune préférences.");
+            System.out.println("2: On préfère les bords.");
+            System.out.println("3: On préfère les coins.");
+            System.out.println("4: On préfère les coins et les bords.");
+            System.out.println("5: On préfère le nombre de pions total.");
+            System.out.println("6: On préfère le nombre de pions totaux et les bords.");
+            System.out.println("7: On préfère le nombre de pions totaux et les coins.");
+            System.out.println("8: On préfère les coins plus que les bords et les bords plus que le nombre totaux de pions.");
+            optionChoisie = scan.nextInt();
+        }
+        double[] option = new double[]{0.0, 0.0, 0.0};
+        switch (optionChoisie){
+            case 1: option = new double[]{1.0, 1.0, 1.0};
+                    break;
+            case 2: option = new double[]{1.0, 1.0, 3.0};
+                    break;
+            case 3: option = new double[]{1.0, 3.0, 1.0};
+                    break;
+            case 4: option = new double[]{1.0, 3.0, 3.0};
+                    break;
+            case 5: option = new double[]{3.0, 1.0, 1.0};
+                    break;
+            case 6: option = new double[]{3.0, 1.0, 3.0};
+                    break;
+            case 7: option = new double[]{3.0, 3.0, 1.0};
+                    break;
+            case 8: option = new double[]{2.0, 5.0, 6.0};
+                    break;
+        }
+        return option;
+    }
+
     /**
      * Affichage permettant de régler la profondeur de parcours du/des ordi
      * @return La profondeur de parcours pour les ordis (> 0)

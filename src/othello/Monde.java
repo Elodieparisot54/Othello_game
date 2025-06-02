@@ -10,6 +10,8 @@ public class Monde {
     private IA[] tabJoueursMachine;
     private ArrayList<Etats> ListeSuccesseurs;
     private int profondeur;
+    private double[] option1;
+    private double[] option2;
 
     /**
      * Constructeur du monde
@@ -17,7 +19,7 @@ public class Monde {
      * @param nbIA Le nombre d'ordi
      * @param profondeur La profondeur de parcours
      */
-    public Monde(Etats etat, int nbIA, int profondeur){
+    public Monde(Etats etat, int nbIA, int profondeur, double[] option1, double[] option2){
         this.jb = new JoueurBlanc(this);
         this.jn = new JoueurNoir(this);
         this.tabJoueursMachine = new IA[2];
@@ -30,6 +32,8 @@ public class Monde {
         }
         this.ListeSuccesseurs = etat.ListeEtatsSuccesseurs(etat, 0);
         this.etat = etat;
+        this.option1 = option1;
+        this.option2 = option2;
     }
 
     /**
@@ -48,7 +52,7 @@ public class Monde {
         if(!this.getListeSuccesseurs().isEmpty()){
             for(int i = 0; i < this.ListeSuccesseurs.size(); i++){
                 if(ia == 1){
-                    if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimax(this.etat, profondeur).getPlateau())){
+                    if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimaxX0(this.etat, profondeur, this.option2).getPlateau())){
                         this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
                         if(this.etat.getJoueurQuiJoue() == 0){
                             this.etat.setJoueurQuiJoue(1);
@@ -61,7 +65,7 @@ public class Monde {
                         this.etat.reagir();
                     }
                 } else if (ia == 0) {
-                    if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimaxAlphaBeta(this.etat, profondeur).getPlateau())){
+                    if(this.ListeSuccesseurs.get(i).compareTableau(this.tabJoueursMachine[ia].minimaxX0(this.etat, profondeur, this.option1).getPlateau())){
                         this.etat.setPlateau(this.ListeSuccesseurs.get(i).getPlateau());
                         if(this.etat.getJoueurQuiJoue() == 0){
                             this.etat.setJoueurQuiJoue(1);

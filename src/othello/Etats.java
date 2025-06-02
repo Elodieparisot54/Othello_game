@@ -32,11 +32,19 @@ public class Etats {
         if (this.nbOrdi != 0){
             profondeur = this.dialogue.reglerProfondeur();
         }
-        this.monde = new Monde(this, nbOrdi, profondeur);
+        double[] option1 = {0.0, 0.0, 0.0};
+        double[] option2 = {0.0, 0.0, 0.0};
+        if(this.nbOrdi == 1){
+            option1 = this.dialogue.choixOption();
+        } else if (this.nbOrdi == 2) {
+            option1 = this.dialogue.choixOption();
+            option2 = this.dialogue.choixOption();
+        }
+        this.monde = new Monde(this, nbOrdi, profondeur, option1, option2);
         this.dialogue.reagir();
     }
 
-    public Etats(int nbOrdi, int profondeur){
+    public Etats(int nbOrdi, int profondeur, double[] option1, double[] option2){
         this.plateau = new char[8][8];/*initialisation du plateau du jeu vide*/
         this.echec = false;
         this.joueurQuiJoue = 0;
@@ -52,7 +60,7 @@ public class Etats {
                 }
             }
         }
-        this.monde = new Monde(this, nbOrdi, profondeur);
+        this.monde = new Monde(this, nbOrdi, profondeur, option1, option2);
     }
 
     public Etats(Etats e){
